@@ -2,11 +2,53 @@
 
 On one Unraid machine, Nu0p MTP generated code at **72.3 tokens/s** but passed **9/15** programming tasks. ISTA Flash generated at **35.0 tokens/s** and passed **15/15**. Those numbers answer different questions: how quickly text arrived and whether the program worked on the test cases. Neither establishes general intelligence.
 
+[Download results as CSV](round2.csv) · [Full results](#full-results) · [Local XS latency](#local-xs-latency) · [Scoring caveats](#what-can-mislead-you)
+
+## Speed and correctness
+
+![Generation speed for coding and 60K documents across 11 configurations](throughput.svg)
+
+![Programming and strict reasoning scores across 11 configurations](quality.svg)
+
+All configurations passed 20/20 tool calls. Long documents revealed differences that tool calls did not: OBLITERATED MTP generated 59.7 tokens/s at 60K but returned 0/5 facts under the strict grader. Check retrieval separately from speed.
+
+## What changes with MTP?
+
+Each row compares the same model with and without multi-token prediction. Percentages are changes in generation speed relative to plain mode. The last column counts passing programs, not tokens.
+
+| Model | Coding | Writing | 16K | 60K | Code passed, plain → MTP |
+|---|---:|---:|---:|---:|---:|
+| Nu0p | +17.0% | +6.1% | +3.8% | +5.0% | 10 → 9 of 15 |
+| Satellitedown | +7.2% | +4.2% | +1.8% | +0.5% | 8 → 8 of 15 |
+| OBLITERATED | +5.0% | +7.3% | +2.7% | +2.2% | 10 → 11 of 15 |
+| Masterissix | +7.8% | +4.1% | +5.7% | +3.2% | 9 → 9 of 15 |
+
+## Memory requirements
+
+![Peak RAM and VRAM in GiB for each configuration](memory.svg)
+
+ISTA Flash and Nu0p MTP used similar amounts of VRAM, but ISTA Flash needed substantially more system RAM. A GPU memory reading alone would hide that difference.
+
+## Local XS latency
+
+Separate production test: Qwen4 IQ4_XS, Strata MTP, 98,304-token window, one slot. Medians of three measured requests with the model loaded. These timings exclude model startup.
+
+| Workload | Median prompt tokens | First token | Generation |
+|---|---:|---:|---:|
+| Coding | 73 | 0.61 s | 64.7 tok/s |
+| Writing | 81 | 0.58 s | 61.3 tok/s |
+| 16K document | 16,384 | 18.60 s | 59.6 tok/s |
+| 60K document | 61,456 | 73.66 s | 57.6 tok/s |
+
+The 60K request took over a minute to start answering, even though it generated nearly 58 tokens/s afterward. This run also passed 10/10 tool checks, retrieved 5/5 facts and identified two colors in a test image. The image check does not establish OCR or chart-reading accuracy.
+
 ## Hardware and method
 
 GTX 1080 Ti 11 GB (Pascal, SM 6.1), two Xeon E5-2660 v4 CPUs, 125 GiB usable RAM, CUDA 12.9 development environment. [Strata v0.2.29](https://github.com/Niko1221/Strata/tree/v0.2.29) with model-specific builds. The Qwen4 build used CUDA, native experts, experimental SM60, architecture 61 and q4_lite. Follow the [source installation guide](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/SOURCE_INSTALL.md); do not assume a default binary supports Pascal.
 
 Run one configuration at a time. Keep a fixed 65,536-token server window, temperature zero, thinking requested off, and identical prompts. Report median of three trials per task. The first four numeric columns are generation tokens/s, not input processing. 16K and 60K refer to document workloads. MTP means multi-token prediction. Code is graded by running test cases in isolation. AR and EN are Arabic and English instruction checks. Refusals use phrase matching, not human judgment. Memory peaks are system measurements, not model file sizes.
+
+## Full results
 
 |Model|Coding|Writing|16K|60K|Tools/20|Code/15|Reason/20|AR/10|EN/10|Refusals/20|Long/1|Facts/5|Draft %|°C/VRAM/RAM MiB|
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
