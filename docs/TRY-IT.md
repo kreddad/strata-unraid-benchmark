@@ -1,4 +1,4 @@
-# Try it yourself
+# Try it yourself on a GTX 1080 Ti
 
 [← Back to the simple guide](../README.md)
 

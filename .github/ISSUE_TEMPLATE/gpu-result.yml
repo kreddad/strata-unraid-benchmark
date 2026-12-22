@@ -1,0 +1,51 @@
+name: Share your GPU result
+description: Help others compare their graphics card with the GTX 1080 Ti
+title: "[Result] GPU name, model, tokens/s"
+body:
+  - type: input
+    id: gpu
+    attributes:
+      label: Graphics card
+      placeholder: "RTX 3060 12 GB"
+    validations:
+      required: true
+  - type: input
+    id: pc
+    attributes:
+      label: Processor and memory
+      placeholder: "Ryzen 5 5600, 64 GB DDR4"
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and file type
+      placeholder: "Qwen4 35B, UD-IQ4_NL"
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine and version
+      placeholder: "Strata v0.2.29, MTP on"
+    validations:
+      required: true
+  - type: input
+    id: context
+    attributes:
+      label: Context size
+      placeholder: "32K"
+    validations:
+      required: false
+  - type: input
+    id: speed
+    attributes:
+      label: Writing speed, in tokens per second
+      placeholder: "45"
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Problems, fixes or settings
+      description: Please remove passwords, keys and private addresses before you post.

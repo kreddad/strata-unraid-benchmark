@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img">
-<title>Big AI. Old graphics card.</title><desc>2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go</desc>
+<title>GTX 1080 Ti: 72 tokens/s</title><desc>2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
 <rect width="960" height="350" rx="22" fill="url(#bg)"/>
 <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <circle cx="800" cy="60" r="330" fill="url(#glow)"/>
-<text x="48.0" y="66.0" font-size="16" fill="#2fd6b0" font-weight="700" text-anchor="start">LOCAL AI  •  TESTED AT HOME</text>
-<text x="48.0" y="122.0" font-size="46" fill="#f3f6fc" font-weight="700" text-anchor="start">Big AI. Old graphics card.</text>
-<text x="48.0" y="160.0" font-size="20" fill="#a9b7d0" font-weight="400" text-anchor="start">We ran modern AI models on a 2017 GTX 1080 Ti and measured everything.</text>
+<text x="48.0" y="66.0" font-size="16" fill="#2fd6b0" font-weight="700" text-anchor="start">LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017</text>
+<text x="48.0" y="122.0" font-size="48" fill="#f3f6fc" font-weight="700" text-anchor="start">GTX 1080 Ti: 72 tokens/s</text>
+<text x="48.0" y="160.0" font-size="20" fill="#a9b7d0" font-weight="400" text-anchor="start">Running 35B AI models at home with Strata: speed, correct code and long documents.</text>
 <rect x="48" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
 <text x="70.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">2.5x</text>
 <text x="174.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">faster</text>

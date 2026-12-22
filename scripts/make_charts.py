@@ -95,15 +95,15 @@ def duel():
 
 def hero():
     body = ['<circle cx="800" cy="60" r="330" fill="url(#glow)"/>',
-            text(48, 66, 'LOCAL AI  •  TESTED AT HOME', 16, TEAL, 700),
-            text(48, 122, 'Big AI. Old graphics card.', 46, weight=700),
-            text(48, 160, 'We ran modern AI models on a 2017 GTX 1080 Ti and measured everything.', 20, SOFT)]
+            text(48, 66, 'LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017', 16, TEAL, 700),
+            text(48, 122, 'GTX 1080 Ti: 72 tokens/s', 48, weight=700),
+            text(48, 160, 'Running 35B AI models at home with Strata: speed, correct code and long documents.', 20, SOFT)]
     for i, (big, small, line) in enumerate((('2.5x', 'faster', 'after changing the AI engine'), ('15/15', 'coding tasks', 'solved by the best model'),
                                              ('~175', 'book pages', 'read in one go'))):
         x = 48 + i * 294
         body += [f'<rect x="{x}" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>',
                  text(x + 22, 250, big, 44, TEAL, 700), text(x + 34 + len(big) * 26 - 12 * big.count('.') - 12 * big.count('/'), 250, small, 18, weight=700), text(x + 22, 288, line, 17, SOFT)]
-    save('banner', 350, 'Big AI. Old graphics card.', '2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go', body, heading=False)
+    save('banner', 350, 'GTX 1080 Ti: 72 tokens/s', '2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go', body, heading=False)
 
 
 def cards():

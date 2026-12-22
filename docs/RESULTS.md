@@ -1,4 +1,4 @@
-# All the numbers
+# GTX 1080 Ti: all the numbers
 
 [← Back to the simple guide](../README.md) · [Download as CSV](../data/results.csv)
 

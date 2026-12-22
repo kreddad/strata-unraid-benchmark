@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.svg" alt="Big AI. Old graphics card. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go">
+  <img src="images/banner.svg" alt="GTX 1080 Ti local AI benchmark: 72 tokens per second. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go">
 </p>
 
 <p align="center">
@@ -7,12 +7,26 @@
   <b><a href="#-which-model-should-i-pick">Pick a model</a></b> &nbsp;•&nbsp;
   <b><a href="docs/TRY-IT.md">Try it yourself</a></b> &nbsp;•&nbsp;
   <b><a href="docs/RESULTS.md">All the numbers</a></b> &nbsp;•&nbsp;
+  <b><a href="#-problems-we-hit-and-what-we-solved">Problems solved</a></b> &nbsp;•&nbsp;
   <b><a href="#-word-list">Word list</a></b>
 </p>
 
-# Run a big AI at home on an old graphics card
+# GTX 1080 Ti Local AI Benchmark: 72 tokens/s with Qwen4 35B on 11 GB
 
-Can a 2017 graphics card still run a modern AI, at home, with no monthly fee? **Yes.** This page shows what we found, in plain language.
+### Strata vs ik_llama.cpp on a 2017 graphics card: speed, correct code, memory and long documents
+
+Can a GTX 1080 Ti still run a modern AI, at home, with no monthly fee? **Yes.** This page shows what we found, in plain language.
+
+| Compare with your GPU | GTX 1080 Ti result |
+|---|---|
+| Card | 11 GB VRAM, Pascal (compute 6.1), 2017 |
+| Best speed, Qwen4 35B (Nu0p, Q4_K_M, MTP) | **72.3 tokens/s** |
+| Same model with a 60K-token document | **62.5 tokens/s** |
+| Best code score, Qwen3.8 Flash Next (ISTA, IQ3_XXS) | **15 of 15** at 35.0 tokens/s |
+| Card temperature at peak | 69 °C |
+| Rest of the PC | 2 × Xeon E5-2660 v4, 125 GB usable memory |
+
+These models are split between the card and PC memory, so your processor and memory change the result too. More GPUs: [Strata community benchmarks](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/COMMUNITY_BENCHMARKS.md).
 
 > **New to this?** AI speed is counted in **tokens per second**. A token is a small piece of text, about ¾ of an English word.
 
@@ -76,6 +90,23 @@ The same thing happened with long documents: three setups first scored 0 of 5, b
 - Two chats at once worked, but each one ran slower.
 - One experimental setting (batched MTP with a 128K window) crashed at its first start. We do not recommend it.
 
+## 🧩 Problems we hit, and what we solved
+
+| Problem | Result | What we did |
+|---|---|---|
+| The old engine wrote only 27 tokens/s | ✅ Solved | Moved to Strata with MTP: 69 tokens/s in the same kind of test |
+| CUDA 13 dropped GTX 10 cards | ✅ Solved | Built Strata with CUDA 12.9 for compute 6.1 ([settings](docs/TRY-IT.md)) |
+| Right answers were scored as wrong | ✅ Solved | Checked the saved replies again and published both scores |
+| The older engine kept restarting while busy | ✅ Solved | Our 3-second health check was too short. It now waits 15 seconds |
+| A second chat was very slow | 🟡 Better | The same two-chat test went from 319 to 72 seconds, one chat at a time |
+| Long wait on a big document | 🟡 Better | The first read of 118K tokens still takes 2 min 37 s. Follow-ups are quick |
+| Many "thinking" replies were cut off | ❌ Open | The test needs a higher limit than 2,048 tokens |
+| Batched MTP crashed at 128K | ❌ Open | Cause unknown. We leave it off |
+| Orca Flash could not be tested | ❌ Open | Its download failed our file check |
+| 192K and 256K documents | ❌ Not tested | No claim yet |
+
+**Did it work overall?** Yes. The same PC is about 2.5x faster than before. The main trade-off is still open: the fastest model is not the most correct one, and the most correct one needs much more memory.
+
 ## 📚 Word list
 
 | Word | Meaning |
@@ -90,9 +121,35 @@ The same thing happened with long documents: three setups first scored 0 of 5, b
 | **MTP** | Guessing several tokens ahead to write faster |
 | **Uncensored / abliterated** | A model changed so that it refuses less |
 
-## 🚀 Next steps
+## 🔗 Software and models we used
 
-- 🛠️ [Try it yourself](docs/TRY-IT.md): what you need and the steps
-- 📊 [All the numbers](docs/RESULTS.md): 11 setups, test method and limits
-- 📄 [Results file](data/results.csv): opens in Excel
-- 💬 Tested another old card? [Share your results](https://github.com/kreddad/strata-unraid-benchmark/issues)
+Thank you to the people who made these. If they help you, give their projects a ⭐.
+
+| Software | What it did here |
+|---|---|
+| [Strata](https://github.com/Niko1221/Strata/tree/v0.2.29) v0.2.29 (MIT) | The fast engine in most of these tests |
+| [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) (MIT) | The old engine we compared with |
+| [CUDA 12.9 container](https://hub.docker.com/r/nvidia/cuda) | Building Strata for the GTX 1080 Ti |
+| [Unraid](https://unraid.net) and [Docker](https://www.docker.com) | Running the server and the tests |
+
+| Model in our tests | Download page |
+|---|---|
+| Original Qwen4 (UD-IQ4_NL) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), made from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Nu0p | [Nu0p/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/Nu0p/Qwen4-35B-A3B-abliterated-GGUF) |
+| Satellitedown | [satellitedown/Qwen4-35B-A3B-Abliterated-GGUF](https://huggingface.co/satellitedown/Qwen4-35B-A3B-Abliterated-GGUF) |
+| OBLITERATED | [dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF](https://huggingface.co/dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF) |
+| Masterissix | We could not find its page when we wrote this |
+| Qwen3.6 | [Qwen/Qwen3.6-35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B), files by [Unsloth](https://huggingface.co/unsloth) |
+| ISTA Flash (IQ3_XXS) | [ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF](https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF) |
+
+**Also useful:** [another Strata test with two GTX 1080 Ti cards](https://github.com/Niko1221/Strata/issues/8938).
+
+**Our other GTX 1080 Ti post:** [48 local models, plus image, video and 3D](https://github.com/kreddad/home-ai-server-benchmarks), measured before we moved to Strata.
+
+## 💬 We want your feedback
+
+- **Have another GPU?** [Post your result](https://github.com/kreddad/strata-unraid-benchmark/issues/new?template=gpu-result.yml), so people can compare cards.
+- **Found a mistake, or know a fix for an open problem?** [Tell us](https://github.com/kreddad/strata-unraid-benchmark/issues/new).
+- **What should we test next?** Longer documents, longer thinking, or another model?
+
+**More:** [Try it yourself](docs/TRY-IT.md) · [All the numbers](docs/RESULTS.md) · [Results file for Excel](data/results.csv)
