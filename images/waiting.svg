@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img">
+<title>Bigger document, longer wait before the first word</title><desc>Original Qwen4 model reading a document for the first time.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="500" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">Bigger document, longer wait before the first word</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Original Qwen4 model reading a document for the first time.</text>
+<line x1="90" y1="400.0" x2="890" y2="400.0" stroke="#3d4f73"/>
+<text x="78.0" y="406.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="end">0 min</text>
+<line x1="90" y1="313.3" x2="890" y2="313.3" stroke="#26344f"/>
+<text x="78.0" y="319.3" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="end">1 min</text>
+<line x1="90" y1="226.7" x2="890" y2="226.7" stroke="#26344f"/>
+<text x="78.0" y="232.7" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="end">2 min</text>
+<line x1="90" y1="140.0" x2="890" y2="140.0" stroke="#26344f"/>
+<text x="78.0" y="146.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="end">3 min</text>
+<text x="90.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">0</text>
+<text x="250.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">25K</text>
+<text x="410.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">50K</text>
+<text x="570.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">75K</text>
+<text x="730.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">100K</text>
+<text x="890.0" y="426.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">125K</text>
+<text x="490.0" y="452.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">Size of the document, in tokens (100K is roughly a 150-page book)</text>
+<polyline points="279.0,351.6 373.3,326.4 467.7,300.3 562.0,271.3 656.4,240.2 750.8,208.9 845.2,173.7" fill="none" stroke="#2fd6b0" stroke-width="3"/>
+<circle cx="279.0" cy="351.6" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="373.3" cy="326.4" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="467.7" cy="300.3" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="562.0" cy="271.3" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="656.4" cy="240.2" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="750.8" cy="208.9" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<circle cx="845.2" cy="173.7" r="6" fill="#2fd6b0" stroke="#0d1526" stroke-width="2"/>
+<text x="291.0" y="371.6" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">33 seconds</text>
+<text x="668.4" y="260.2" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">1 min 51 s</text>
+<text x="831.2" y="163.7" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="end">2 min 37 s</text>
+<text x="32.0" y="478.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">Follow-up questions are much quicker because the document is already read.</text>
+</g></svg>

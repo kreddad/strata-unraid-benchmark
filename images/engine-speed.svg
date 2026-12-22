@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="328" viewBox="0 0 960 328" role="img">
+<title>A new engine made the same PC about 2.5x faster</title><desc>Average writing speed in tokens per second. A token is about 3/4 of a word.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="328" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">A new engine made the same PC about 2.5x faster</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Average writing speed in tokens per second. A token is about 3/4 of a word.</text>
+<line x1="240" y1="108" x2="240" y2="274" stroke="#3d4f73"/>
+<text x="226.0" y="140.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Old engine</text>
+<path d="M240.0 118h185.5q4 0 4 4v24q0 4 -4 4h-185.5z" fill="#4a6496"/>
+<text x="439.5" y="139.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="start">27 tokens/s</text>
+<text x="226.0" y="194.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Strata</text>
+<path d="M240.0 172h399.7q4 0 4 4v24q0 4 -4 4h-399.7z" fill="#4a6496"/>
+<text x="653.7" y="193.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="start">58 tokens/s</text>
+<text x="226.0" y="248.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="end">Strata + MTP</text>
+<path d="M240.0 226h476.2q4 0 4 4v24q0 4 -4 4h-476.2z" fill="url(#win)"/>
+<text x="730.2" y="247.0" font-size="20" fill="#2fd6b0" font-weight="700" text-anchor="start">69 tokens/s</text>
+<text x="32.0" y="306.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">The old engine used a slightly different model file, so this compares two setups, not only two engines.</text>
+</g></svg>

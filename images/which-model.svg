@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="412" viewBox="0 0 960 412" role="img">
+<title>Which model fits you?</title><desc>Four good choices, each with a different strength.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="412" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">Which model fits you?</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Four good choices, each with a different strength.</text>
+<rect x="32" y="108" width="215" height="272" rx="16" fill="#fff" fill-opacity=".06"/>
+<rect x="52" y="128" width="40" height="5" rx="2.5" fill="#2fd6b0"/>
+<text x="52.0" y="160.0" font-size="14" fill="#a9b7d0" font-weight="700" text-anchor="start">EVERYDAY CHAT</text>
+<text x="52.0" y="192.0" font-size="23" fill="#f3f6fc" font-weight="700" text-anchor="start">Nu0p</text>
+<text x="52.0" y="219.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Fastest writer</text>
+<line x1="52" y1="240" x2="227" y2="240" stroke="#3d4f73"/>
+<text x="52.0" y="266.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Speed</text>
+<text x="227.0" y="266.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">72 tok/s</text>
+<line x1="52" y1="280" x2="227" y2="280" stroke="#3d4f73"/>
+<text x="52.0" y="306.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Code</text>
+<text x="227.0" y="306.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">9 of 15</text>
+<line x1="52" y1="320" x2="227" y2="320" stroke="#3d4f73"/>
+<text x="52.0" y="346.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">PC memory</text>
+<text x="227.0" y="346.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">55 GB</text>
+<rect x="259" y="108" width="215" height="272" rx="16" fill="#fff" fill-opacity=".06"/>
+<rect x="279" y="128" width="40" height="5" rx="2.5" fill="#338ced"/>
+<text x="279.0" y="160.0" font-size="14" fill="#a9b7d0" font-weight="700" text-anchor="start">HARD PROBLEMS</text>
+<text x="279.0" y="192.0" font-size="23" fill="#f3f6fc" font-weight="700" text-anchor="start">ISTA Flash</text>
+<text x="279.0" y="219.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Most correct</text>
+<line x1="279" y1="240" x2="454" y2="240" stroke="#3d4f73"/>
+<text x="279.0" y="266.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Speed</text>
+<text x="454.0" y="266.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">35 tok/s</text>
+<line x1="279" y1="280" x2="454" y2="280" stroke="#3d4f73"/>
+<text x="279.0" y="306.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Code</text>
+<text x="454.0" y="306.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">15 of 15</text>
+<line x1="279" y1="320" x2="454" y2="320" stroke="#3d4f73"/>
+<text x="279.0" y="346.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">PC memory</text>
+<text x="454.0" y="346.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">91 GB</text>
+<rect x="486" y="108" width="215" height="272" rx="16" fill="#fff" fill-opacity=".06"/>
+<rect x="506" y="128" width="40" height="5" rx="2.5" fill="#e7a83a"/>
+<text x="506.0" y="160.0" font-size="14" fill="#a9b7d0" font-weight="700" text-anchor="start">LESS MEMORY</text>
+<text x="506.0" y="192.0" font-size="23" fill="#f3f6fc" font-weight="700" text-anchor="start">Qwen3.6</text>
+<text x="506.0" y="219.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Slow with long files</text>
+<line x1="506" y1="240" x2="681" y2="240" stroke="#3d4f73"/>
+<text x="506.0" y="266.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Speed</text>
+<text x="681.0" y="266.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">39 tok/s</text>
+<line x1="506" y1="280" x2="681" y2="280" stroke="#3d4f73"/>
+<text x="506.0" y="306.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Code</text>
+<text x="681.0" y="306.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">12 of 15</text>
+<line x1="506" y1="320" x2="681" y2="320" stroke="#3d4f73"/>
+<text x="506.0" y="346.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">PC memory</text>
+<text x="681.0" y="346.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">39 GB</text>
+<rect x="713" y="108" width="215" height="272" rx="16" fill="#fff" fill-opacity=".06"/>
+<rect x="733" y="128" width="40" height="5" rx="2.5" fill="#9887ef"/>
+<text x="733.0" y="160.0" font-size="14" fill="#a9b7d0" font-weight="700" text-anchor="start">STANDARD CHOICE</text>
+<text x="733.0" y="192.0" font-size="23" fill="#f3f6fc" font-weight="700" text-anchor="start">Original Qwen4</text>
+<text x="733.0" y="219.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Tested the longest</text>
+<line x1="733" y1="240" x2="908" y2="240" stroke="#3d4f73"/>
+<text x="733.0" y="266.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Speed</text>
+<text x="908.0" y="266.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">66 tok/s</text>
+<line x1="733" y1="280" x2="908" y2="280" stroke="#3d4f73"/>
+<text x="733.0" y="306.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">Code</text>
+<text x="908.0" y="306.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">10 of 15</text>
+<line x1="733" y1="320" x2="908" y2="320" stroke="#3d4f73"/>
+<text x="733.0" y="346.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">PC memory</text>
+<text x="908.0" y="346.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="end">51 GB</text>
+</g></svg>

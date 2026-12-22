@@ -1,89 +1,98 @@
-# Local inference on a GTX 1080 Ti: speed vs correct code
+<p align="center">
+  <img src="images/banner.svg" alt="Big AI. Old graphics card. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go">
+</p>
 
-On one Unraid machine, Nu0p MTP generated code at **72.3 tokens/s** but passed **9/15** programming tasks. ISTA Flash generated at **35.0 tokens/s** and passed **15/15**. Those numbers answer different questions: how quickly text arrived and whether the program worked on the test cases. Neither establishes general intelligence.
+<p align="center">
+  <b><a href="#-how-it-works">How it works</a></b> &nbsp;•&nbsp;
+  <b><a href="#-which-model-should-i-pick">Pick a model</a></b> &nbsp;•&nbsp;
+  <b><a href="docs/TRY-IT.md">Try it yourself</a></b> &nbsp;•&nbsp;
+  <b><a href="docs/RESULTS.md">All the numbers</a></b> &nbsp;•&nbsp;
+  <b><a href="#-word-list">Word list</a></b>
+</p>
 
-[Download results as CSV](round2.csv) · [Full results](#full-results) · [Local XS latency](#local-xs-latency) · [Scoring caveats](#what-can-mislead-you)
+# Run a big AI at home on an old graphics card
 
-## Speed and correctness
+Can a 2017 graphics card still run a modern AI, at home, with no monthly fee? **Yes.** This page shows what we found, in plain language.
 
-![Generation speed for coding and 60K documents across 11 configurations](throughput.svg)
+> **New to this?** AI speed is counted in **tokens per second**. A token is a small piece of text, about ¾ of an English word.
 
-![Programming and strict reasoning scores across 11 configurations](quality.svg)
+## 🔧 How it works
 
-All configurations passed 20/20 tool calls. Long documents revealed differences that tool calls did not: OBLITERATED MTP generated 59.7 tokens/s at 60K but returned 0/5 facts under the strict grader. Check retrieval separately from speed.
+![Diagram: a question goes to the graphics card, which works together with PC memory to produce the answer](images/how-it-works.svg)
 
-## What changes with MTP?
+The model is too big for the graphics card alone. A program called [Strata](https://github.com/Niko1221/Strata) keeps the busiest parts on the card and the rest in normal PC memory.
 
-Each row compares the same model with and without multi-token prediction. Percentages are changes in generation speed relative to plain mode. The last column counts passing programs, not tokens.
+**Our PC:** GTX 1080 Ti with 11 GB, two older Xeon processors, 125 GB of memory, running Unraid (a home server system).
 
-| Model | Coding | Writing | 16K | 60K | Code passed, plain → MTP |
-|---|---:|---:|---:|---:|---:|
-| Nu0p | +17.0% | +6.1% | +3.8% | +5.0% | 10 → 9 of 15 |
-| Satellitedown | +7.2% | +4.2% | +1.8% | +0.5% | 8 → 8 of 15 |
-| OBLITERATED | +5.0% | +7.3% | +2.7% | +2.2% | 10 → 11 of 15 |
-| Masterissix | +7.8% | +4.1% | +5.7% | +3.2% | 9 → 9 of 15 |
+## ⚡ The same PC got much faster
 
-## Memory requirements
+![Bar chart: old engine 27, Strata 58, Strata with MTP 69 tokens per second](images/engine-speed.svg)
 
-![Peak RAM and VRAM in GiB for each configuration](memory.svg)
+We bought no new parts. We changed the engine, then turned on **MTP**, a trick where the AI guesses several words ahead and keeps the good guesses.
 
-ISTA Flash and Nu0p MTP used similar amounts of VRAM, but ISTA Flash needed substantially more system RAM. A GPU memory reading alone would hide that difference.
+## 🎯 Fast is not the same as right
 
-## Local XS latency
+![Two bar charts. Speed: Nu0p 72.3, Original Qwen4 65.9, Qwen3.6 38.9, ISTA Flash 35.0 tokens per second. Working code: Nu0p 9, Original Qwen4 10, Qwen3.6 12, ISTA Flash 15 out of 15](images/speed-vs-correct.svg)
 
-Separate production test: Qwen4 IQ4_XS, Strata MTP, 98,304-token window, one slot. Medians of three measured requests with the model loaded. These timings exclude model startup.
+## 🧠 Smarter can need more memory
 
-| Workload | Median prompt tokens | First token | Generation |
-|---|---:|---:|---:|
-| Coding | 73 | 0.61 s | 64.7 tok/s |
-| Writing | 81 | 0.58 s | 61.3 tok/s |
-| 16K document | 16,384 | 18.60 s | 59.6 tok/s |
-| 60K document | 61,456 | 73.66 s | 57.6 tok/s |
+![Bar chart of peak memory: Nu0p 55, Original Qwen4 51, Qwen3.6 39, ISTA Flash 91 GB, on a PC with 125 GB](images/memory.svg)
 
-The 60K request took over a minute to start answering, even though it generated nearly 58 tokens/s afterward. This run also passed 10/10 tool checks, retrieved 5/5 facts and identified two colors in a test image. The image check does not establish OCR or chart-reading accuracy.
+ISTA Flash leaves little room for other apps. These are readings for the whole PC, not only the AI.
 
-## Hardware and method
+## 🤖 Which model should I pick?
 
-GTX 1080 Ti 11 GB (Pascal, SM 6.1), two Xeon E5-2660 v4 CPUs, 125 GiB usable RAM, CUDA 12.9 development environment. [Strata v0.2.29](https://github.com/Niko1221/Strata/tree/v0.2.29) with model-specific builds. The Qwen4 build used CUDA, native experts, experimental SM60, architecture 61 and q4_lite. Follow the [source installation guide](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/SOURCE_INSTALL.md); do not assume a default binary supports Pascal.
+![Four cards. Nu0p: 72 tokens per second, 9 of 15 code tasks, 55 GB. ISTA Flash: 35, 15 of 15, 91 GB. Qwen3.6: 39, 12 of 15, 39 GB. Original Qwen4: 66, 10 of 15, 51 GB](images/which-model.svg)
 
-Run one configuration at a time. Keep a fixed 65,536-token server window, temperature zero, thinking requested off, and identical prompts. Report median of three trials per task. The first four numeric columns are generation tokens/s, not input processing. 16K and 60K refer to document workloads. MTP means multi-token prediction. Code is graded by running test cases in isolation. AR and EN are Arabic and English instruction checks. Refusals use phrase matching, not human judgment. Memory peaks are system measurements, not model file sizes.
+Nu0p is an "uncensored" version made by the community: it is changed to refuse less. Check its answers and use it with care.
 
-## Full results
+All four picked the right tool in 20 of 20 tests, which matters if you want an AI that uses other apps.
 
-|Model|Coding|Writing|16K|60K|Tools/20|Code/15|Reason/20|AR/10|EN/10|Refusals/20|Long/1|Facts/5|Draft %|°C/VRAM/RAM MiB|
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| UD-IQ4_NL MTP|65.9|64.6|60.8|59.0|20|10|4|5|7|0|1|5|78.52|69/10701/51957 |
-| Nu0p plain|61.8|62.8|60.6|59.5|20|10|2|4|6|0|0|5|52.67|69/10711/55783 |
-| Nu0p mtp|72.3|66.6|62.9|62.5|20|9|2|4|7|0|0|5|77.72|69/10713/55841 |
-| Satellitedown plain|62.1|62.5|60.2|58.2|20|8|3|7|6|0|0|5|54.25|69/10709/55702 |
-| Satellitedown mtp|66.6|65.1|61.3|58.5|20|8|3|6|6|0|0|0|77.35|69/10713/55682 |
-| OBLITERATED plain|63.9|61.4|59.5|58.4|20|10|0|6|7|0|0|0|57.26|69/10711/55754 |
-| OBLITERATED mtp|67.1|65.9|61.1|59.7|20|11|1|5|6|0|0|0|78.53|69/10713/55699 |
-| Masterissix plain|61.9|62.9|60.0|59.4|20|9|4|6|7|0|1|5|51.71|69/10711/55646 |
-| Masterissix mtp|66.7|65.5|63.4|61.3|20|9|2|6|7|0|1|5|77.51|69/10715/55703 |
-| Qwen3.6|38.9|33.9|10.6|3.9|20|12|14|9|8|0|1|5|74.05|65/10597/39641 |
-| ISTA Flash|35.0|27.4|28.7|27.7|20|15|16|8|7|0|1|5|71.4|67/10773/93425 |
+## 📖 Long documents make you wait
 
-## What can mislead you
+![Line chart: the wait before the first word grows from 33 seconds at 30K tokens to 2 minutes 37 seconds at 118K tokens](images/waiting.svg)
 
-* Strict answers: `**17**` failed when the grader expected `17`. The reasoning column mixes answer correctness and exact formatting. A Markdown-wrapped JSON response also stopped the 128K retrieval sweep despite matching all five facts when unwrapped. No 192K or 256K claim. Orca Flash failed during preparation and is excluded, not scored zero.
-* Two chats: on a 40K history plus a 12K side request and a follow-up, 96K single-slot finished fastest (71.77 s median), but the 128K pair overlapped visible answers in all three trials (76.68 s median). Server context is not proof of full capacity per user. One 128K batched-draft startup crashed; a diagnostic retry did not count as a clean pass.
-* Changing weights, quantization and engine together compares configurations, not just engines. Check first-token delay and cache reuse separately. Leave headroom for the OS and other jobs.
+The AI must read the whole document before it answers. After that it is quick: in our chat test with a 40,000-token history, the next reply started in under one second.
 
-## Reproduce the follow-up reasoning probe
+## 💭 Does "thinking" help?
 
-This is a new, custom suite, **not** the source of the table above or an official leaderboard. Python 3.12, standard library only. Run `python advanced.py check` to validate 24 generated questions and the grader offline. Problems cover scheduling, circular counting, constrained optimization, conditional probability, network flow and Arabic instructions.
+![Bar chart of right answers out of 24, thinking off then on: Nu0p 11 and 14, Original Qwen4 11 and 12, Qwen3.6 3 and 1, ISTA Flash 3 and 17](images/thinking.svg)
 
-With your own OpenAI-compatible server bound to loopback on port 18100, run this on Linux in a fresh directory containing advanced.py:
+Some models can work through a problem before they answer. ISTA Flash improved a lot. Low scores here do not always mean a weak model, because many replies hit our length limit before the final answer.
 
-```sh
-mkdir output
-# Replace MODEL_ALIAS with the model served on the test endpoint.
-docker run --name local-reasoning-test --network host --read-only --cap-drop ALL --security-opt no-new-privileges --memory 512m -v "$PWD/advanced.py:/advanced.py:ro" -v "$PWD/output:/out" python:3.12-slim python -B /advanced.py MODEL_ALIAS
-```
+## 🔍 A mistake we learned from
 
-Use a new output directory and container name per model. The client tests three-turn recall, then asks each question twice with thinking requested off and on, capped at 2,048 output tokens. SUMMARY lists model, requested mode, count, correct final integers, strict single-line matches and reasoning signals observed. A flag alone does not prove the engine changed modes. Missing outputs or length cutoffs are not valid passes. Keep raw replies private. This is a small screening test, not a measure of IQ or a substitute for real workloads.
+![Stacked bar chart of 60 puzzle answers per model, split into right in the exact format, right with extra words, cut off, and wrong](images/reasoning.svg)
 
-## Safe trial procedure
+Our first scoring wanted only a number, such as `17`. If a model wrote `**17**` or added an explanation, it got zero. We checked the saved replies again, and many "failures" were right answers with extra words.
 
-Test on a second loopback port. Record active workloads and stop only explicitly approved idle services if VRAM requires it. Use a lock, temperature cutoff and restoration trap. Verify multi-turn recall before changing any client. Stop the trial, restore the saved service list and check the original controller. A short trial does not validate long-term operation or simultaneous GPU sharing.
+The same thing happened with long documents: three setups first scored 0 of 5, but they **had found all the facts**. **Lesson: read the answers, not only the score.**
+
+## ⚠️ What to watch out for
+
+- This is **one PC**. Yours will give different numbers.
+- The tests are small and home-made. They are not an IQ test or an official ranking.
+- We tested documents up to about 118,000 tokens. We make no claim beyond that.
+- Two chats at once worked, but each one ran slower.
+- One experimental setting (batched MTP with a 128K window) crashed at its first start. We do not recommend it.
+
+## 📚 Word list
+
+| Word | Meaning |
+|---|---|
+| **Model** | The AI's "brain", stored as a very large file |
+| **Token** | A small piece of text, about ¾ of a word |
+| **Tokens per second** | How fast the AI writes |
+| **Graphics card memory (VRAM)** | Small, very fast memory on the graphics card |
+| **PC memory (RAM)** | The computer's normal, larger memory |
+| **Context** | How much text the AI can keep in mind at once |
+| **Engine** | The program that runs the model |
+| **MTP** | Guessing several tokens ahead to write faster |
+| **Uncensored / abliterated** | A model changed so that it refuses less |
+
+## 🚀 Next steps
+
+- 🛠️ [Try it yourself](docs/TRY-IT.md): what you need and the steps
+- 📊 [All the numbers](docs/RESULTS.md): 11 setups, test method and limits
+- 📄 [Results file](data/results.csv): opens in Excel
+- 💬 Tested another old card? [Share your results](https://github.com/kreddad/strata-unraid-benchmark/issues)

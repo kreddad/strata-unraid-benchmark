@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img">
+<title>Puzzles: wrong answer, or just too many words?</title><desc>20 puzzles, 3 tries each = 60 answers per model.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="392" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">Puzzles: wrong answer, or just too many words?</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">20 puzzles, 3 tries each = 60 answers per model.</text>
+<rect x="32" y="99" width="15" height="15" rx="3" fill="#338ced"/>
+<text x="54.0" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Right, exact format</text>
+<rect x="241.70000000000002" y="99" width="15" height="15" rx="3" fill="#9dc8f7"/>
+<text x="263.7" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Right, extra words</text>
+<rect x="443.1" y="99" width="15" height="15" rx="3" fill="#55658a"/>
+<text x="465.1" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Saved reply cut off</text>
+<rect x="652.8000000000001" y="99" width="15" height="15" rx="3" fill="#e76624"/>
+<text x="674.8" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Wrong</text>
+<text x="226.0" y="159.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p</text>
+<rect x="240.0" y="138" width="64.0" height="30" rx="3" fill="#338ced"/>
+<text x="272.0" y="159.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="middle">6</text>
+<rect x="306.0" y="138" width="405.0" height="30" rx="3" fill="#9dc8f7"/>
+<text x="508.5" y="159.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">37</text>
+<rect x="713.0" y="138" width="185.0" height="30" rx="3" fill="#e76624"/>
+<text x="805.5" y="159.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">17</text>
+<text x="226.0" y="213.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Original Qwen4</text>
+<rect x="240.0" y="192" width="130.0" height="30" rx="3" fill="#338ced"/>
+<text x="305.0" y="213.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="middle">12</text>
+<rect x="372.0" y="192" width="196.0" height="30" rx="3" fill="#9dc8f7"/>
+<text x="470.0" y="213.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">18</text>
+<rect x="570.0" y="192" width="196.0" height="30" rx="3" fill="#55658a"/>
+<text x="668.0" y="213.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="middle">18</text>
+<rect x="768.0" y="192" width="130.0" height="30" rx="3" fill="#e76624"/>
+<text x="833.0" y="213.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">12</text>
+<text x="226.0" y="267.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3.6</text>
+<rect x="240.0" y="246" width="471.0" height="30" rx="3" fill="#338ced"/>
+<text x="475.5" y="267.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="middle">43</text>
+<rect x="713.0" y="246" width="185.0" height="30" rx="3" fill="#e76624"/>
+<text x="805.5" y="267.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">17</text>
+<text x="226.0" y="321.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">ISTA Flash</text>
+<rect x="240.0" y="300" width="515.0" height="30" rx="3" fill="#338ced"/>
+<text x="497.5" y="321.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="middle">47</text>
+<rect x="757.0" y="300" width="141.0" height="30" rx="3" fill="#e76624"/>
+<text x="827.5" y="321.0" font-size="16" fill="#0d1526" font-weight="600" text-anchor="middle">13</text>
+<text x="32.0" y="370.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">The first scoring counted only the first blue part. &quot;Cut off&quot; means we cannot tell.</text>
+</g></svg>

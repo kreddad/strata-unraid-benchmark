@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img">
+<title>How does a big AI fit on an old graphics card?</title><desc>The model is split between two kinds of memory.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="470" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">How does a big AI fit on an old graphics card?</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">The model is split between two kinds of memory.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f3f6fc"/></marker></defs>
+<rect x="32" y="170" width="190" height="120" rx="12" fill="#22304f" stroke="#3d4f73" stroke-width="2"/>
+<text x="127.0" y="206.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">You</text>
+<text x="127.0" y="236.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">ask a question</text>
+<rect x="340" y="112" width="280" height="118" rx="12" fill="#17395f" stroke="#338ced" stroke-width="2"/>
+<text x="480.0" y="148.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Graphics card (11 GB)</text>
+<text x="480.0" y="178.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">the small, fast desk</text>
+<text x="480.0" y="202.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">holds the busiest parts</text>
+<rect x="340" y="290" width="280" height="118" rx="12" fill="#472a1f" stroke="#e76624" stroke-width="2"/>
+<text x="480.0" y="326.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">PC memory (125 GB)</text>
+<text x="480.0" y="356.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">the big, slower bookshelf</text>
+<text x="480.0" y="380.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">holds the rest of the model</text>
+<rect x="738" y="170" width="190" height="120" rx="12" fill="#22304f" stroke="#3d4f73" stroke-width="2"/>
+<text x="833.0" y="206.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Answer</text>
+<text x="833.0" y="236.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">appears word by word</text>
+<line x1="224" y1="216" x2="336" y2="190" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="622" y1="190" x2="734" y2="216" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="480" y1="234" x2="480" y2="286" stroke="#f3f6fc" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+<text x="496.0" y="266.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">they share the work</text>
+<text x="32.0" y="448.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">These models are made of many small &quot;experts&quot;. Only a few are needed for each word.</text>
+</g></svg>

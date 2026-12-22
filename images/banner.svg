@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img">
+<title>Big AI. Old graphics card.</title><desc>2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="350" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<circle cx="800" cy="60" r="330" fill="url(#glow)"/>
+<text x="48.0" y="66.0" font-size="16" fill="#2fd6b0" font-weight="700" text-anchor="start">LOCAL AI  •  TESTED AT HOME</text>
+<text x="48.0" y="122.0" font-size="46" fill="#f3f6fc" font-weight="700" text-anchor="start">Big AI. Old graphics card.</text>
+<text x="48.0" y="160.0" font-size="20" fill="#a9b7d0" font-weight="400" text-anchor="start">We ran modern AI models on a 2017 GTX 1080 Ti and measured everything.</text>
+<rect x="48" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="70.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">2.5x</text>
+<text x="174.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">faster</text>
+<text x="70.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">after changing the AI engine</text>
+<rect x="342" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="364.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">15/15</text>
+<text x="494.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">coding tasks</text>
+<text x="364.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">solved by the best model</text>
+<rect x="636" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="658.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">~175</text>
+<text x="774.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">book pages</text>
+<text x="658.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">read in one go</text>
+</g></svg>
