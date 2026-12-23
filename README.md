@@ -195,3 +195,5 @@ Thank you to the people who made these. If they help you, give their projects a 
 **What we want to test next:** the old and new engine with the same model file, three full-size documents together, 256K with real books, and a longer thinking limit for every model.
 
 **More:** [Try it yourself](docs/TRY-IT.md) · [All the numbers](docs/RESULTS.md) · [More models](docs/MORE-MODELS.md) · [Data files](data) · [What changed](CHANGELOG.md)
+
+**License:** [MIT](LICENSE) for this page, its charts, data and scripts. The software and models we link to have their own licenses.
