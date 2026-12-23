@@ -103,16 +103,16 @@ def duel():
 
 def hero():
     body = ['<circle cx="800" cy="60" r="330" fill="url(#glow)"/>',
-            text(48, 66, 'LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017', 16, TEAL, 700),
-            text(48, 122, 'GTX 1080 Ti: 72 tokens/s', 48, weight=700),
-            text(48, 160, 'Running 35B AI models at home with Strata: speed, correct code and long documents.', 20, SOFT)]
+            text(48, 66, 'GTX 1080 TI IN 2026  •  11 GB  •  LOCAL AI BENCHMARK', 16, TEAL, 700),
+            text(48, 122, '1080 Ti runs a 35B AI at 72 tokens/s', 46, weight=700),
+            text(48, 160, 'A 2017 graphics card, sharing the work with normal PC memory. No monthly fee.', 20, SOFT)]
     for i, (big, small, line) in enumerate((('2.5x', 'faster', 'than our old AI engine'), ('15/15', 'tasks', 'coded by the best model'),
                                              ('256K', 'tokens', 'read in one go'), ('3', 'chats', 'answered together'))):
         x = 48 + i * 220
         body += [f'<rect x="{x}" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>',
                  text(x + 18, 246, big, 40, TEAL, 700),
                  text(x + 30 + len(big) * 24 - 11 * big.count('.') - 11 * big.count('/'), 246, small, 16, weight=700), text(x + 18, 286, line, 16, SOFT)]
-    save('banner', 350, 'GTX 1080 Ti: 72 tokens/s', '2.5x faster than our old engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together', body, heading=False)
+    save('banner', 350, 'GTX 1080 Ti in 2026: a 35B AI at 72 tokens/s', '2.5x faster than our old engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together', body, heading=False)
 
 
 

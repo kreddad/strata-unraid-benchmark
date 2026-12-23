@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.svg" alt="GTX 1080 Ti local AI benchmark: 72 tokens per second. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together">
+  <img src="images/banner.svg" alt="GTX 1080 Ti in 2026: a 35B AI at 72 tokens per second. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together">
 </p>
 
 <p align="center">
@@ -13,9 +13,9 @@
   <b><a href="#-word-list">Word list</a></b>
 </p>
 
-# GTX 1080 Ti Local AI Benchmark: 72 tokens/s with Qwen4 35B on 11 GB
+# GTX 1080 Ti in 2026: This 2017 GPU Runs a 35B AI at 72 Tokens/s 🔥
 
-### Strata vs ik_llama.cpp on a 2017 graphics card: speed, correct code, 256K documents and three chats at once
+### 2.5x faster on the same 11 GB card: real tests of Qwen4 35B, 256K documents and three chats at once
 
 Can a GTX 1080 Ti still run a modern AI, at home, with no monthly fee? **Yes.** This page shows what we found, in plain language.
 
