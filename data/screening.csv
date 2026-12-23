@@ -1,0 +1,11 @@
+model,file,tps,gpu_layers,checks_3,tools_10,facts_3,puzzles_24,result
+Qwen3 4B Instruct,Qwen3-4B-Instruct-2507-Q4_K_M,79.12,all,3,10,3,3,finished
+Gemma 4 12B,local copy (exact name not kept),30.01,automatic,3,10,3,0,finished
+Gemma 4 26B,gemma-4-26B_q4_0-it,26.19,automatic,3,10,3,1,finished
+Flint v1.1,flint-v1.1-UD-Q4_K_XL,9.55,3,,,,,stopped: under 10 tokens/s
+Nemotron 3.5 Lightning 30B,NVIDIA-Nemotron-3.5-Lightning-30B-A3B-UD-Q4_K_XL,7.67,3,,,,,stopped: under 10 tokens/s
+K2 Horizon MoVA 36B,K2-Horizon-MoVA-36B-A4B-Q4_K_M,5.63,3,,,,,stopped: under 10 tokens/s
+MiMo V2.6 Flash,MiMo-V2.6-Flash-MOPD-IQ2_XXS,3.47,3,2,0,3,,finished before the speed limit was added
+Qwen3 Coder Next,Qwen3-Coder-Next-UD-Q4_K_XL,2.36,3,,,,,stopped: under 10 tokens/s
+Inkling 2 Mini,Inkling-2-Mini-UD-Q4_K_XL,2.23,3,,,,,stopped: under 10 tokens/s
+GLM 5.3 Flash,GLM-5.3-Flash-UD-IQ4_XS,0.07,2 or 3,,,,,timed out

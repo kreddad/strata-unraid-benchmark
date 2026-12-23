@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img">
+<title>All 11 setups: how many answers were right</title><desc>Brighter = more right. Green outline = best in that column (ties included).</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="628" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">All 11 setups: how many answers were right</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Brighter = more right. Green outline = best in that column (ties included).</text>
+<text x="334.8" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">Tools</text>
+<text x="504.2" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">Code</text>
+<text x="673.8" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">Arabic</text>
+<text x="843.2" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">English</text>
+<text x="236.0" y="158.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p + MTP</text>
+<rect x="251.0" y="134" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="159.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="134" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="504.2" y="159.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">9/15</text>
+<rect x="590.0" y="134" width="167.5" height="38" rx="5" fill="#204981"/>
+<text x="673.8" y="159.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">4/10</text>
+<rect x="759.5" y="134" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="159.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="236.0" y="198.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">OBLITERATED + MTP</text>
+<rect x="251.0" y="174" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="199.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="174" width="167.5" height="38" rx="5" fill="#2361ac"/>
+<text x="504.2" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">11/15</text>
+<rect x="590.0" y="174" width="167.5" height="38" rx="5" fill="#21508e"/>
+<text x="673.8" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">5/10</text>
+<rect x="759.5" y="174" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="843.2" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<text x="236.0" y="238.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Masterissix + MTP</text>
+<rect x="251.0" y="214" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="239.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="214" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="504.2" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">9/15</text>
+<rect x="590.0" y="214" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="673.8" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<rect x="759.5" y="214" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="236.0" y="278.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Satellitedown + MTP</text>
+<rect x="251.0" y="254" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="279.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="254" width="167.5" height="38" rx="5" fill="#215292"/>
+<text x="504.2" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">8/15</text>
+<rect x="590.0" y="254" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="673.8" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<rect x="759.5" y="254" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="843.2" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<text x="236.0" y="318.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Original Qwen4 + MTP</text>
+<rect x="251.0" y="294" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="319.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="294" width="167.5" height="38" rx="5" fill="#235ca3"/>
+<text x="504.2" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">10/15</text>
+<rect x="590.0" y="294" width="167.5" height="38" rx="5" fill="#21508e"/>
+<text x="673.8" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">5/10</text>
+<rect x="759.5" y="294" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="236.0" y="358.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">OBLITERATED</text>
+<rect x="251.0" y="334" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="359.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="334" width="167.5" height="38" rx="5" fill="#235ca3"/>
+<text x="504.2" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">10/15</text>
+<rect x="590.0" y="334" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="673.8" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<rect x="759.5" y="334" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="236.0" y="398.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Satellitedown</text>
+<rect x="251.0" y="374" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="399.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="374" width="167.5" height="38" rx="5" fill="#215292"/>
+<text x="504.2" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">8/15</text>
+<rect x="590.0" y="374" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="673.8" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<rect x="759.5" y="374" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="843.2" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<text x="236.0" y="438.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Masterissix</text>
+<rect x="251.0" y="414" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="439.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="414" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="504.2" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">9/15</text>
+<rect x="590.0" y="414" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="673.8" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<rect x="759.5" y="414" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="236.0" y="478.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p</text>
+<rect x="251.0" y="454" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="479.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="454" width="167.5" height="38" rx="5" fill="#235ca3"/>
+<text x="504.2" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">10/15</text>
+<rect x="590.0" y="454" width="167.5" height="38" rx="5" fill="#204981"/>
+<text x="673.8" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">4/10</text>
+<rect x="759.5" y="454" width="167.5" height="38" rx="5" fill="#22579b"/>
+<text x="843.2" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">6/10</text>
+<text x="236.0" y="518.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3.6 + MTP</text>
+<rect x="251.0" y="494" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="519.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="494" width="167.5" height="38" rx="5" fill="#2466b4"/>
+<text x="504.2" y="519.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">12/15</text>
+<rect x="590.0" y="494" width="167.5" height="38" rx="5" fill="#256dc1" stroke="#2fd6b0" stroke-width="2"/>
+<text x="673.8" y="519.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">9/10</text>
+<rect x="759.5" y="494" width="167.5" height="38" rx="5" fill="#2466b4" stroke="#2fd6b0" stroke-width="2"/>
+<text x="843.2" y="519.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">8/10</text>
+<text x="236.0" y="558.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">ISTA Flash + MTP</text>
+<rect x="251.0" y="534" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="559.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">20/20</text>
+<rect x="420.5" y="534" width="167.5" height="38" rx="5" fill="#2674ce" stroke="#2fd6b0" stroke-width="2"/>
+<text x="504.2" y="559.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">15/15</text>
+<rect x="590.0" y="534" width="167.5" height="38" rx="5" fill="#2466b4"/>
+<text x="673.8" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">8/10</text>
+<rect x="759.5" y="534" width="167.5" height="38" rx="5" fill="#235ea8"/>
+<text x="843.2" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">7/10</text>
+<text x="32.0" y="606.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">Small tests: a gap of one or two answers may be luck. Arabic and English were scored strictly.</text>
+</g></svg>

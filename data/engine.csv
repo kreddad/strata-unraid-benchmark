@@ -1,0 +1,4 @@
+setup,coding_tps,writing_tps,document_tps,average_tps
+ik_llama.cpp IQ4_XS,28.82,28.89,23.84,27.07
+Strata UD-IQ4_NL,58.14,58.1,56.78,57.67
+Strata + MTP UD-IQ4_NL,71.98,67.59,66.35,68.6

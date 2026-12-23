@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="560" viewBox="0 0 960 560" role="img">
+<title>How our home AI server is put together</title><desc>Your apps talk to one address. It picks the model and keeps order.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="560" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">How our home AI server is put together</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Your apps talk to one address. It picks the model and keeps order.</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f3f6fc"/></marker></defs>
+<rect x="32" y="178" width="200" height="132" rx="12" fill="#22304f" stroke="#3d4f73" stroke-width="2"/>
+<text x="132.0" y="214.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Your apps</text>
+<text x="132.0" y="244.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">chat page</text>
+<text x="132.0" y="268.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">coding helper</text>
+<text x="132.0" y="292.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">other programs</text>
+<rect x="300" y="178" width="220" height="132" rx="12" fill="#123f3a" stroke="#2fd6b0" stroke-width="2"/>
+<text x="410.0" y="214.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Front door</text>
+<text x="410.0" y="244.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">one address for all</text>
+<text x="410.0" y="268.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">up to 3 chats at once</text>
+<text x="410.0" y="292.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">the rest wait in line</text>
+<rect x="620" y="112" width="308" height="112" rx="12" fill="#17395f" stroke="#338ced" stroke-width="2"/>
+<text x="774.0" y="148.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Local N0</text>
+<text x="774.0" y="178.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">Nu0p model: the fastest</text>
+<text x="774.0" y="202.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">128K, reads pictures</text>
+<rect x="620" y="264" width="308" height="112" rx="12" fill="#17395f" stroke="#338ced" stroke-width="2"/>
+<text x="774.0" y="300.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">Local XS</text>
+<text x="774.0" y="330.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">Unsloth model: close to the original</text>
+<text x="774.0" y="354.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">128K, reads pictures</text>
+<rect x="300" y="400" width="220" height="104" rx="12" fill="#472a1f" stroke="#e76624" stroke-width="2"/>
+<text x="410.0" y="436.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="middle">CPU helper</text>
+<text x="410.0" y="466.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">Qwen3 4B, small jobs</text>
+<text x="410.0" y="490.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">no graphics card</text>
+<line x1="234" y1="244" x2="296" y2="244" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="522" y1="226" x2="616" y2="170" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<line x1="522" y1="262" x2="616" y2="318" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<path d="M132 312V452H296" fill="none" stroke="#f3f6fc" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="774.0" y="249.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="middle">one of the two is loaded at a time</text>
+<text x="32.0" y="538.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">The graphics card holds one big model at a time. The small helper runs beside it on the processor.</text>
+</g></svg>

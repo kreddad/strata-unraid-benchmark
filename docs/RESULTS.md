@@ -1,12 +1,14 @@
 # GTX 1080 Ti: all the numbers
 
-[← Back to the simple guide](../README.md) · [Download as CSV](../data/results.csv)
+[← Back to the simple guide](../README.md) · [Long documents and chats](LONG-DOCUMENTS-AND-CHATS.md) · [More models](MORE-MODELS.md) · [Data files](../data)
 
 "Plain" means MTP is off. In the simple guide, "Original Qwen4" is **UD-IQ4_NL MTP** and "Nu0p" is **Nu0p mtp**. Speeds and scores are the middle result (median) of three runs. Memory and temperature are the highest reading.
 
 ## Speed, in tokens per second
 
 This is writing speed. It does not include the wait before the first word.
+
+![Colour table of speed for 11 setups. Nu0p with MTP is fastest at coding, writing and the 60K document](../images/all-speeds.svg)
 
 |Setup|Coding|Writing|16K document|60K document|
 |---|---:|---:|---:|---:|
@@ -21,6 +23,8 @@ This is writing speed. It does not include the wait before the first word.
 |Masterissix mtp|66.7|65.5|63.4|61.3|
 |Qwen3.6|38.9|33.9|10.6|3.9|
 |ISTA Flash|35.0|27.4|28.7|27.7|
+
+**Unsloth XS (UD-IQ4_XS, MTP)** was measured later, one run each: 64.7 coding, 61.3 writing, 59.6 with a 16K document and 57.6 with a 60K document. It also passed 10/10 tool, 5/5 fact and one picture check.
 
 ## First scores, with strict formatting
 
@@ -39,6 +43,8 @@ This is writing speed. It does not include the wait before the first word.
 |ISTA Flash|20|15|16|8|7|5|
 
 Read the puzzle and facts columns together with the next table. "Strict" means that an answer with extra words or a code box around it scored zero.
+
+![Colour table of right answers for 11 setups. ISTA Flash is best at code, Qwen3.6 at Arabic and English](../images/all-scores.svg)
 
 ## Second look at the saved answers
 
@@ -101,7 +107,9 @@ Tokens per second at a 32K context. The average is a geometric mean. All three p
 | 112K | 103,247 | 132.3 s | 57.3 | 3/3 |
 | 128K | 117,997 | 156.7 s | 55.5 | 3/3 |
 
-A later, stricter 128K run stopped early because of the same code box problem. We did not test 192K or 256K.
+A stricter 128K test ran twice with about 117,900 tokens. The first run found 5/5 facts at 56.9 tokens/s: 161.2 s for the first word, then 0.48 s for a follow-up. The second run scored 0/5 because the reply was inside a code box, the same scoring problem as before.
+
+Later tests went up to 256K: [long documents and chats](LONG-DOCUMENTS-AND-CHATS.md).
 
 ## Two chats at once (UD-IQ4_NL)
 
@@ -115,7 +123,7 @@ A chat with a 40K history, a 12K side request, then a follow-up:
 | 128K, one at a time | 71.9 s | 53.9 | 0.70 s |
 | 128K, two at once | 76.7 s | 17.0 | 0.45 s |
 
-"One at a time" finished sooner. "Two at once" let both answers appear together. Batched MTP was slower, and its first 128K start crashed.
+"One at a time" finished sooner. "Two at once" let both answers appear together. Batched MTP was slower, and its first 128K start crashed. A later setup ran three chats with MTP at 128K without a crash: [see the tests](LONG-DOCUMENTS-AND-CHATS.md).
 
 ## Harder puzzles, thinking off and on
 
@@ -129,6 +137,15 @@ A chat with a 40K history, a 12K side request, then a follow-up:
 | ISTA Flash | 3 | 21 | 17 | 2 |
 
 Many replies ran out of room, above all for Qwen3.6. This is an early result, not a ranking.
+
+We then retried the cut-off replies of two models with a limit of 4,096 tokens:
+
+| Model | Thinking | Right at first | Retried | Right on retry | Total | Still cut off |
+|---|---|---:|---:|---:|---:|---:|
+| Nu0p MTP | off | 11 | 6 | 1 | 12 | 2 |
+| Nu0p MTP | on | 14 | 8 | 5 | 19 | 1 |
+| Unsloth XS | off | 14 | 7 | 4 | 18 | 0 |
+| Unsloth XS | on | 15 | 7 | 4 | 19 | 0 |
 
 ## How we tested
 

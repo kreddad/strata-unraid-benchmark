@@ -1,0 +1,5 @@
+model,exact,extra_words,cut_off,wrong
+Nu0p,6,37,0,17
+Original Qwen4,12,18,18,12
+Qwen3.6,43,0,0,17
+ISTA Flash,47,0,0,13

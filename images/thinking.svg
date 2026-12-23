@@ -1,34 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img">
-<title>Does &quot;thinking&quot; first help?</title><desc>24 harder puzzles, one try each. Longer bar = more right answers.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="542" viewBox="0 0 960 542" role="img">
+<title>Does &quot;thinking&quot; first help?</title><desc>24 harder puzzles. Longer bar = more right answers.</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
-<rect width="960" height="470" rx="22" fill="url(#bg)"/>
+<rect width="960" height="542" rx="22" fill="url(#bg)"/>
 <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">Does &quot;thinking&quot; first help?</text>
-<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">24 harder puzzles, one try each. Longer bar = more right answers.</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">24 harder puzzles. Longer bar = more right answers.</text>
 <rect x="32" y="99" width="15" height="15" rx="3" fill="#4a6496"/>
 <text x="54.0" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Thinking off</text>
-<rect x="183.60000000000002" y="99" width="15" height="15" rx="3" fill="#2fd6b0"/>
+<rect x="183.60000000000002" y="99" width="15" height="15" rx="3" fill="#338ced"/>
 <text x="205.6" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Thinking on</text>
-<line x1="240" y1="130" x2="240" y2="412" stroke="#3d4f73"/>
-<text x="226.0" y="168.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p</text>
-<path d="M240.0 136h252.7q4 0 4 4v16q0 4 -4 4h-252.7z" fill="#4a6496"/>
-<text x="506.7" y="154.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">11 of 24</text>
-<path d="M240.0 162h322.7q4 0 4 4v16q0 4 -4 4h-322.7z" fill="#2fd6b0"/>
-<text x="576.7" y="180.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">14 of 24</text>
-<text x="226.0" y="240.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Original Qwen4</text>
-<path d="M240.0 208h252.7q4 0 4 4v16q0 4 -4 4h-252.7z" fill="#4a6496"/>
-<text x="506.7" y="226.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">11 of 24</text>
-<path d="M240.0 234h276.0q4 0 4 4v16q0 4 -4 4h-276.0z" fill="#2fd6b0"/>
-<text x="530.0" y="252.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">12 of 24</text>
-<text x="226.0" y="312.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3.6</text>
-<path d="M240.0 280h66.0q4 0 4 4v16q0 4 -4 4h-66.0z" fill="#4a6496"/>
-<text x="320.0" y="298.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">3 of 24</text>
-<path d="M240.0 306h19.3q4 0 4 4v16q0 4 -4 4h-19.3z" fill="#2fd6b0"/>
-<text x="273.3" y="324.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">1 of 24</text>
-<text x="226.0" y="384.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">ISTA Flash</text>
-<path d="M240.0 352h66.0q4 0 4 4v16q0 4 -4 4h-66.0z" fill="#4a6496"/>
-<text x="320.0" y="370.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">3 of 24</text>
-<path d="M240.0 378h392.7q4 0 4 4v16q0 4 -4 4h-392.7z" fill="#2fd6b0"/>
-<text x="646.7" y="396.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">17 of 24</text>
-<text x="32.0" y="448.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">Replies were limited to 2,048 tokens. Many ran out of room, so treat this as a first look.</text>
+<rect x="326.90000000000003" y="99" width="15" height="15" rx="3" fill="#2fd6b0"/>
+<text x="348.9" y="112.0" font-size="16" fill="#f3f6fc" font-weight="400" text-anchor="start">Extra right answers after a longer limit</text>
+<line x1="240" y1="130" x2="240" y2="484" stroke="#3d4f73"/>
+<text x="226.0" y="168.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">ISTA Flash</text>
+<path d="M240.0 136h66.0q4 0 4 4v16q0 4 -4 4h-66.0z" fill="#4a6496"/>
+<text x="320.0" y="154.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">3 of 24</text>
+<path d="M240.0 162h392.7q4 0 4 4v16q0 4 -4 4h-392.7z" fill="#338ced"/>
+<text x="646.7" y="180.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">17 of 24</text>
+<text x="226.0" y="240.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Unsloth XS</text>
+<path d="M568.7 208h87.3q4 0 4 4v16q0 4 -4 4h-87.3z" fill="#2fd6b0"/>
+<path d="M240.0 208h322.7q4 0 4 4v16q0 4 -4 4h-322.7z" fill="#4a6496"/>
+<text x="670.0" y="226.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">14 + 4 = 18 of 24</text>
+<path d="M592.0 234h87.3q4 0 4 4v16q0 4 -4 4h-87.3z" fill="#2fd6b0"/>
+<path d="M240.0 234h346.0q4 0 4 4v16q0 4 -4 4h-346.0z" fill="#338ced"/>
+<text x="693.3" y="252.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">15 + 4 = 19 of 24</text>
+<text x="226.0" y="312.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p</text>
+<path d="M498.7 280h17.3q4 0 4 4v16q0 4 -4 4h-17.3z" fill="#2fd6b0"/>
+<path d="M240.0 280h252.7q4 0 4 4v16q0 4 -4 4h-252.7z" fill="#4a6496"/>
+<text x="530.0" y="298.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">11 + 1 = 12 of 24</text>
+<path d="M568.7 306h110.7q4 0 4 4v16q0 4 -4 4h-110.7z" fill="#2fd6b0"/>
+<path d="M240.0 306h322.7q4 0 4 4v16q0 4 -4 4h-322.7z" fill="#338ced"/>
+<text x="693.3" y="324.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">14 + 5 = 19 of 24</text>
+<text x="226.0" y="384.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Original Qwen4</text>
+<path d="M240.0 352h252.7q4 0 4 4v16q0 4 -4 4h-252.7z" fill="#4a6496"/>
+<text x="506.7" y="370.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">11 of 24</text>
+<path d="M240.0 378h276.0q4 0 4 4v16q0 4 -4 4h-276.0z" fill="#338ced"/>
+<text x="530.0" y="396.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">12 of 24</text>
+<text x="226.0" y="456.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3.6</text>
+<path d="M240.0 424h66.0q4 0 4 4v16q0 4 -4 4h-66.0z" fill="#4a6496"/>
+<text x="320.0" y="442.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">3 of 24</text>
+<path d="M240.0 450h19.3q4 0 4 4v16q0 4 -4 4h-19.3z" fill="#338ced"/>
+<text x="273.3" y="468.0" font-size="16" fill="#f3f6fc" font-weight="600" text-anchor="start">1 of 24</text>
+<text x="32.0" y="520.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">First try: 2,048 tokens per reply. Cut-off replies of Nu0p and Unsloth XS got a second try with 4,096.</text>
 </g></svg>

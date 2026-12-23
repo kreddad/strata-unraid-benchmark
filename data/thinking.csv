@@ -1,0 +1,11 @@
+model,thinking,right_24,cut_off,retried_4096,right_on_retry
+Nu0p,off,11,6,6,1
+Nu0p,on,14,8,8,5
+Unsloth XS,off,14,7,7,4
+Unsloth XS,on,15,7,7,4
+Original Qwen4,off,11,7,,
+Original Qwen4,on,12,11,,
+Qwen3.6,off,3,21,,
+Qwen3.6,on,1,18,,
+ISTA Flash,off,3,21,,
+ISTA Flash,on,17,2,,

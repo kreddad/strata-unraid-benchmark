@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="628" viewBox="0 0 960 628" role="img">
+<title>All 11 setups: speed in four kinds of work</title><desc>Tokens per second. Brighter = faster. Green outline = best in that column.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="628" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">All 11 setups: speed in four kinds of work</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Tokens per second. Brighter = faster. Green outline = best in that column.</text>
+<text x="334.8" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">Coding</text>
+<text x="504.2" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">Writing</text>
+<text x="673.8" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">16K document</text>
+<text x="843.2" y="122.0" font-size="16" fill="#a9b7d0" font-weight="600" text-anchor="middle">60K document</text>
+<text x="236.0" y="158.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p + MTP</text>
+<rect x="251.0" y="134" width="167.5" height="38" rx="5" fill="#2671c9" stroke="#2fd6b0" stroke-width="2"/>
+<text x="334.8" y="159.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">72.3</text>
+<rect x="420.5" y="134" width="167.5" height="38" rx="5" fill="#256cc0" stroke="#2fd6b0" stroke-width="2"/>
+<text x="504.2" y="159.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">66.6</text>
+<rect x="590.0" y="134" width="167.5" height="38" rx="5" fill="#2468b9"/>
+<text x="673.8" y="159.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">62.9</text>
+<rect x="759.5" y="134" width="167.5" height="38" rx="5" fill="#2468b9" stroke="#2fd6b0" stroke-width="2"/>
+<text x="843.2" y="159.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">62.5</text>
+<text x="236.0" y="198.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">OBLITERATED + MTP</text>
+<rect x="251.0" y="174" width="167.5" height="38" rx="5" fill="#256cc1"/>
+<text x="334.8" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">67.1</text>
+<rect x="420.5" y="174" width="167.5" height="38" rx="5" fill="#256bbe"/>
+<text x="504.2" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">65.9</text>
+<rect x="590.0" y="174" width="167.5" height="38" rx="5" fill="#2467b6"/>
+<text x="673.8" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.1</text>
+<rect x="759.5" y="174" width="167.5" height="38" rx="5" fill="#2465b4"/>
+<text x="843.2" y="199.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">59.7</text>
+<text x="236.0" y="238.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Masterissix + MTP</text>
+<rect x="251.0" y="214" width="167.5" height="38" rx="5" fill="#256cc0"/>
+<text x="334.8" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">66.7</text>
+<rect x="420.5" y="214" width="167.5" height="38" rx="5" fill="#256bbe"/>
+<text x="504.2" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">65.5</text>
+<rect x="590.0" y="214" width="167.5" height="38" rx="5" fill="#2469ba" stroke="#2fd6b0" stroke-width="2"/>
+<text x="673.8" y="239.0" font-size="17" fill="#f3f6fc" font-weight="700" text-anchor="middle">63.4</text>
+<rect x="759.5" y="214" width="167.5" height="38" rx="5" fill="#2467b7"/>
+<text x="843.2" y="239.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.3</text>
+<text x="236.0" y="278.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Satellitedown + MTP</text>
+<rect x="251.0" y="254" width="167.5" height="38" rx="5" fill="#256cc0"/>
+<text x="334.8" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">66.6</text>
+<rect x="420.5" y="254" width="167.5" height="38" rx="5" fill="#256abd"/>
+<text x="504.2" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">65.1</text>
+<rect x="590.0" y="254" width="167.5" height="38" rx="5" fill="#2467b7"/>
+<text x="673.8" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.3</text>
+<rect x="759.5" y="254" width="167.5" height="38" rx="5" fill="#2464b2"/>
+<text x="843.2" y="279.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">58.5</text>
+<text x="236.0" y="318.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Original Qwen4 + MTP</text>
+<rect x="251.0" y="294" width="167.5" height="38" rx="5" fill="#256bbe"/>
+<text x="334.8" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">65.9</text>
+<rect x="420.5" y="294" width="167.5" height="38" rx="5" fill="#256abc"/>
+<text x="504.2" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">64.6</text>
+<rect x="590.0" y="294" width="167.5" height="38" rx="5" fill="#2466b6"/>
+<text x="673.8" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">60.8</text>
+<rect x="759.5" y="294" width="167.5" height="38" rx="5" fill="#2465b3"/>
+<text x="843.2" y="319.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">59.0</text>
+<text x="236.0" y="358.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">OBLITERATED</text>
+<rect x="251.0" y="334" width="167.5" height="38" rx="5" fill="#2569bb"/>
+<text x="334.8" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">63.9</text>
+<rect x="420.5" y="334" width="167.5" height="38" rx="5" fill="#2467b7"/>
+<text x="504.2" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.4</text>
+<rect x="590.0" y="334" width="167.5" height="38" rx="5" fill="#2465b4"/>
+<text x="673.8" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">59.5</text>
+<rect x="759.5" y="334" width="167.5" height="38" rx="5" fill="#2464b2"/>
+<text x="843.2" y="359.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">58.4</text>
+<text x="236.0" y="398.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Satellitedown</text>
+<rect x="251.0" y="374" width="167.5" height="38" rx="5" fill="#2468b8"/>
+<text x="334.8" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">62.1</text>
+<rect x="420.5" y="374" width="167.5" height="38" rx="5" fill="#2468b9"/>
+<text x="504.2" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">62.5</text>
+<rect x="590.0" y="374" width="167.5" height="38" rx="5" fill="#2466b5"/>
+<text x="673.8" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">60.2</text>
+<rect x="759.5" y="374" width="167.5" height="38" rx="5" fill="#2464b1"/>
+<text x="843.2" y="399.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">58.2</text>
+<text x="236.0" y="438.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Masterissix</text>
+<rect x="251.0" y="414" width="167.5" height="38" rx="5" fill="#2467b8"/>
+<text x="334.8" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.9</text>
+<rect x="420.5" y="414" width="167.5" height="38" rx="5" fill="#2468b9"/>
+<text x="504.2" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">62.9</text>
+<rect x="590.0" y="414" width="167.5" height="38" rx="5" fill="#2466b4"/>
+<text x="673.8" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">60.0</text>
+<rect x="759.5" y="414" width="167.5" height="38" rx="5" fill="#2465b3"/>
+<text x="843.2" y="439.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">59.4</text>
+<text x="236.0" y="478.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p</text>
+<rect x="251.0" y="454" width="167.5" height="38" rx="5" fill="#2467b7"/>
+<text x="334.8" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">61.8</text>
+<rect x="420.5" y="454" width="167.5" height="38" rx="5" fill="#2468b9"/>
+<text x="504.2" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">62.8</text>
+<rect x="590.0" y="454" width="167.5" height="38" rx="5" fill="#2466b5"/>
+<text x="673.8" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">60.6</text>
+<rect x="759.5" y="454" width="167.5" height="38" rx="5" fill="#2465b4"/>
+<text x="843.2" y="479.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">59.5</text>
+<text x="236.0" y="518.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3.6 + MTP</text>
+<rect x="251.0" y="494" width="167.5" height="38" rx="5" fill="#215190"/>
+<text x="334.8" y="519.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">38.9</text>
+<rect x="420.5" y="494" width="167.5" height="38" rx="5" fill="#214d88"/>
+<text x="504.2" y="519.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">33.9</text>
+<rect x="590.0" y="494" width="167.5" height="38" rx="5" fill="#1d3660"/>
+<text x="673.8" y="519.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">10.6</text>
+<rect x="759.5" y="494" width="167.5" height="38" rx="5" fill="#1d3055"/>
+<text x="843.2" y="519.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">3.9</text>
+<text x="236.0" y="558.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">ISTA Flash + MTP</text>
+<rect x="251.0" y="534" width="167.5" height="38" rx="5" fill="#214e8a"/>
+<text x="334.8" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">35.0</text>
+<rect x="420.5" y="534" width="167.5" height="38" rx="5" fill="#20467d"/>
+<text x="504.2" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">27.4</text>
+<rect x="590.0" y="534" width="167.5" height="38" rx="5" fill="#20487f"/>
+<text x="673.8" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">28.7</text>
+<rect x="759.5" y="534" width="167.5" height="38" rx="5" fill="#20477d"/>
+<text x="843.2" y="559.0" font-size="17" fill="#f3f6fc" font-weight="500" text-anchor="middle">27.7</text>
+<text x="32.0" y="606.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">Most setups stay close to full speed with a long document. Qwen3.6 drops from 39 to 4.</text>
+</g></svg>

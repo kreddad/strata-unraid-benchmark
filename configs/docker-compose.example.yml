@@ -1,0 +1,26 @@
+# Example only. We start our containers with `docker run`; this is the same idea
+# written for Docker Compose. Change every path on the left side of a colon.
+services:
+  strata:
+    image: my-strata:cuda12.9   # your own image: nvidia/cuda:12.9.1-devel-ubuntu24.04 plus Python 3
+    container_name: strata
+    working_dir: /strata/src/terminal
+    command: >
+      /strata/env/bin/python -B -m serve.server --engine strata
+      --config /config/local-n0.json --host 127.0.0.1 --port 18103
+    network_mode: host          # with 127.0.0.1 above, only this PC can connect
+    mem_limit: 99g              # our limit on a 125 GB PC. Lower it for yours
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - /path/to/strata:/strata:ro
+      - /path/to/models:/models:ro
+      - ./local-n0.json:/config/local-n0.json:ro
+      - ./logs:/logs
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              device_ids: ["0"]
+              capabilities: [gpu]

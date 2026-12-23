@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="382" viewBox="0 0 960 382" role="img">
+<title>The biggest documents we could load</title><desc>Wait for the first word when the memory is almost full. Shorter bar = better.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="382" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">The biggest documents we could load</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Wait for the first word when the memory is almost full. Shorter bar = better.</text>
+<line x1="240" y1="108" x2="240" y2="328" stroke="#3d4f73"/>
+<text x="226.0" y="140.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="end">Unsloth XS, 128K</text>
+<path d="M240.0 118h239.6q4 0 4 4v24q0 4 -4 4h-239.6z" fill="url(#win)"/>
+<text x="493.6" y="139.0" font-size="20" fill="#2fd6b0" font-weight="700" text-anchor="start">4 min 04 s</text>
+<text x="226.0" y="194.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p, 128K</text>
+<path d="M240.0 172h249.6q4 0 4 4v24q0 4 -4 4h-249.6z" fill="#4a6496"/>
+<text x="503.6" y="193.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="start">4 min 14 s</text>
+<text x="226.0" y="248.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Nu0p, 256K</text>
+<path d="M240.0 226h405.0q4 0 4 4v24q0 4 -4 4h-405.0z" fill="#4a6496"/>
+<text x="659.0" y="247.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="start">6 min 49 s</text>
+<text x="226.0" y="302.0" font-size="18" fill="#f3f6fc" font-weight="400" text-anchor="end">Unsloth XS, 256K</text>
+<path d="M240.0 280h482.9q4 0 4 4v24q0 4 -4 4h-482.9z" fill="#4a6496"/>
+<text x="736.9" y="301.0" font-size="20" fill="#f3f6fc" font-weight="700" text-anchor="start">8 min 07 s</text>
+<text x="32.0" y="360.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">About 130,600 tokens for 128K and 261,700 for 256K. All four found the three hidden codes.</text>
+</g></svg>

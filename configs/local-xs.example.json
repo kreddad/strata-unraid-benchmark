@@ -1,0 +1,46 @@
+{
+  "exe": "/strata/build/strata",
+  "cwd": "/models",
+  "gpu": [
+    0
+  ],
+  "arch": "qwen4exp",
+  "model_name": "local-xs",
+  "tokenizer": "/models/unsloth-xs/pack/tokenizer",
+  "args": [
+    "--pack",
+    "/models/unsloth-xs/pack",
+    "--native",
+    "/models/unsloth-xs/trunk.gguf",
+    "--native-dense-gguf",
+    "/models/unsloth-xs/trunk.gguf",
+    "--ple-gguf",
+    "/models/unsloth-xs/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--expert-profile",
+    "/models/unsloth-xs/profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "4096",
+    "--max-context",
+    "131072",
+    "--kv",
+    "int8",
+    "--spec",
+    "2",
+    "--vram-reserve-mib",
+    "512",
+    "--mtp",
+    "/models/unsloth-xs/mtp/rt"
+  ],
+  "parallel": 3,
+  "log": "/logs/local-xs.log",
+  "vision": {
+    "exe": "/strata/vision/bin/strata-vision",
+    "mmproj": "/models/unsloth-xs/mmproj-F16.gguf",
+    "model": "/models/unsloth-xs/trunk.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 12
+  }
+}

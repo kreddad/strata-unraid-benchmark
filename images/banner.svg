@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img">
-<title>GTX 1080 Ti: 72 tokens/s</title><desc>2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go</desc>
+<title>GTX 1080 Ti: 72 tokens/s</title><desc>2.5x faster than our old engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together</desc>
 <defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
 <rect width="960" height="350" rx="22" fill="url(#bg)"/>
 <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
@@ -7,16 +7,20 @@
 <text x="48.0" y="66.0" font-size="16" fill="#2fd6b0" font-weight="700" text-anchor="start">LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017</text>
 <text x="48.0" y="122.0" font-size="48" fill="#f3f6fc" font-weight="700" text-anchor="start">GTX 1080 Ti: 72 tokens/s</text>
 <text x="48.0" y="160.0" font-size="20" fill="#a9b7d0" font-weight="400" text-anchor="start">Running 35B AI models at home with Strata: speed, correct code and long documents.</text>
-<rect x="48" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
-<text x="70.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">2.5x</text>
-<text x="174.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">faster</text>
-<text x="70.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">after changing the AI engine</text>
-<rect x="342" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
-<text x="364.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">15/15</text>
-<text x="494.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">coding tasks</text>
-<text x="364.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">solved by the best model</text>
-<rect x="636" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
-<text x="658.0" y="250.0" font-size="44" fill="#2fd6b0" font-weight="700" text-anchor="start">~175</text>
-<text x="774.0" y="250.0" font-size="18" fill="#f3f6fc" font-weight="700" text-anchor="start">book pages</text>
-<text x="658.0" y="288.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">read in one go</text>
+<rect x="48" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="66.0" y="246.0" font-size="40" fill="#2fd6b0" font-weight="700" text-anchor="start">2.5x</text>
+<text x="163.0" y="246.0" font-size="16" fill="#f3f6fc" font-weight="700" text-anchor="start">faster</text>
+<text x="66.0" y="286.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">than our old AI engine</text>
+<rect x="268" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="286.0" y="246.0" font-size="40" fill="#2fd6b0" font-weight="700" text-anchor="start">15/15</text>
+<text x="407.0" y="246.0" font-size="16" fill="#f3f6fc" font-weight="700" text-anchor="start">tasks</text>
+<text x="286.0" y="286.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">coded by the best model</text>
+<rect x="488" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="506.0" y="246.0" font-size="40" fill="#2fd6b0" font-weight="700" text-anchor="start">256K</text>
+<text x="614.0" y="246.0" font-size="16" fill="#f3f6fc" font-weight="700" text-anchor="start">tokens</text>
+<text x="506.0" y="286.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">read in one go</text>
+<rect x="708" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>
+<text x="726.0" y="246.0" font-size="40" fill="#2fd6b0" font-weight="700" text-anchor="start">3</text>
+<text x="762.0" y="246.0" font-size="16" fill="#f3f6fc" font-weight="700" text-anchor="start">chats</text>
+<text x="726.0" y="286.0" font-size="16" fill="#a9b7d0" font-weight="400" text-anchor="start">answered together</text>
 </g></svg>

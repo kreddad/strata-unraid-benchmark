@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/banner.svg" alt="GTX 1080 Ti local AI benchmark: 72 tokens per second. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go">
+  <img src="images/banner.svg" alt="GTX 1080 Ti local AI benchmark: 72 tokens per second. 2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together">
 </p>
 
 <p align="center">
@@ -7,13 +7,15 @@
   <b><a href="#-which-model-should-i-pick">Pick a model</a></b> &nbsp;•&nbsp;
   <b><a href="docs/TRY-IT.md">Try it yourself</a></b> &nbsp;•&nbsp;
   <b><a href="docs/RESULTS.md">All the numbers</a></b> &nbsp;•&nbsp;
+  <b><a href="docs/LONG-DOCUMENTS-AND-CHATS.md">Long documents</a></b> &nbsp;•&nbsp;
+  <b><a href="docs/OUR-SERVER.md">Our server</a></b> &nbsp;•&nbsp;
   <b><a href="#-problems-we-hit-and-what-we-solved">Problems solved</a></b> &nbsp;•&nbsp;
   <b><a href="#-word-list">Word list</a></b>
 </p>
 
 # GTX 1080 Ti Local AI Benchmark: 72 tokens/s with Qwen4 35B on 11 GB
 
-### Strata vs ik_llama.cpp on a 2017 graphics card: speed, correct code, memory and long documents
+### Strata vs ik_llama.cpp on a 2017 graphics card: speed, correct code, 256K documents and three chats at once
 
 Can a GTX 1080 Ti still run a modern AI, at home, with no monthly fee? **Yes.** This page shows what we found, in plain language.
 
@@ -23,7 +25,9 @@ Can a GTX 1080 Ti still run a modern AI, at home, with no monthly fee? **Yes.** 
 | Best speed, Qwen4 35B (Nu0p, Q4_K_M, MTP) | **72.3 tokens/s** |
 | Same model with a 60K-token document | **62.5 tokens/s** |
 | Best code score, Qwen3.8 Flash Next (ISTA, IQ3_XXS) | **15 of 15** at 35.0 tokens/s |
-| Card temperature at peak | 69 °C |
+| Longest text it read in one go | **261,703 tokens** (about 390 book pages), first word after 6 min 49 s |
+| Chats answered at the same time | **3**, with up to 128K tokens of context |
+| Card temperature at peak, speed tests | 69 °C |
 | Rest of the PC | 2 × Xeon E5-2660 v4, 125 GB usable memory |
 
 These models are split between the card and PC memory, so your processor and memory change the result too. More GPUs: [Strata community benchmarks](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/COMMUNITY_BENCHMARKS.md).
@@ -43,6 +47,8 @@ The model is too big for the graphics card alone. A program called [Strata](http
 ![Bar chart: old engine 27, Strata 58, Strata with MTP 69 tokens per second](images/engine-speed.svg)
 
 We bought no new parts. We changed the engine, then turned on **MTP**, a trick where the AI guesses several words ahead and keeps the good guesses.
+
+![Bar chart of coding speed without and with MTP: Nu0p 61.8 to 72.3, Masterissix 61.9 to 66.7, Satellitedown 62.1 to 66.6, OBLITERATED 63.9 to 67.1 tokens per second](images/mtp.svg)
 
 ## 🎯 Fast is not the same as right
 
@@ -68,11 +74,39 @@ All four picked the right tool in 20 of 20 tests, which matters if you want an A
 
 The AI must read the whole document before it answers. After that it is quick: in our chat test with a 40,000-token history, the next reply started in under one second.
 
+**How big can it go?** We filled the memory almost to the top and hid three codes in the text. Both models found all three.
+
+![Bar chart of the wait before the first word. At 128K: Unsloth XS 4 min 4 s, Nu0p 4 min 14 s. At 256K: Nu0p 6 min 49 s, Unsloth XS 8 min 7 s](images/longest-read.svg)
+
+**The surprise:** 256K worked, but the smaller 160K and 192K settings failed. The reason is how the card's memory is shared:
+
+![Diagram of graphics card memory. 128K: three chats fit and 2.1 GB is free, works. 160K: three chats leave 0.6 GB, did not start. 192K: two chats leave 1.4 GB, failed. 256K: one chat leaves 2.2 GB, works one at a time](images/context-memory.svg)
+
+We use **128K** every day. The 256K setup was a test, with one chat at a time and picture reading turned off. [More about long documents](docs/LONG-DOCUMENTS-AND-CHATS.md)
+
+## 👥 Three chats at once
+
+![Timeline of one, two and three chats at once. Three chats start answering after 1.3, 2.7 and 4.2 seconds and all finish after about 13.5 seconds](images/three-chats.svg)
+
+With three short questions, everyone saw the first words within about 4 seconds. Long documents are different: the card reads them one after another, so the third person waited over 4 minutes.
+
 ## 💭 Does "thinking" help?
 
-![Bar chart of right answers out of 24, thinking off then on: Nu0p 11 and 14, Original Qwen4 11 and 12, Qwen3.6 3 and 1, ISTA Flash 3 and 17](images/thinking.svg)
+![Bar chart of right answers out of 24, thinking off then on: ISTA Flash 3 and 17, Unsloth XS 18 and 19, Nu0p 12 and 19, Original Qwen4 11 and 12, Qwen3.6 3 and 1. Unsloth XS and Nu0p include a second try](images/thinking.svg)
 
-Some models can work through a problem before they answer. ISTA Flash improved a lot. Low scores here do not always mean a weak model, because many replies hit our length limit before the final answer.
+Some models can work through a problem before they answer. ISTA Flash improved a lot. Many other replies hit our length limit before the final answer, so we gave two models a second try with more room. Nu0p went from 14 to 19, and Unsloth XS from 15 to 19. The other three did not get a second try, so do not compare the totals directly.
+
+## 🐣 Can a tiny AI on the processor help?
+
+![Stacked bar chart of 16 server messages. Qwen3 4B: 10 right, 0 missed problems, 4 false alarms. Qwen3 1.7B: 9 right, 3 missed. LFM2.5 1.2B: 7 right, 5 missed. Gemma 3 1B: 7 right, 4 missed](images/cpu-helper.svg)
+
+A little, for small jobs. The best one still gave false alarms, and it needed over 8 minutes to read a 7,800-token text. We keep simple rules for the important warnings. [All the small-model tests](docs/MORE-MODELS.md)
+
+## 🏠 How our server is put together
+
+![Diagram: your apps talk to a front door, which sends up to three chats to Local N0 or Local XS on the graphics card. A small CPU helper runs separately](images/our-server.svg)
+
+[See the details and example settings](docs/OUR-SERVER.md)
 
 ## 🔍 A mistake we learned from
 
@@ -86,9 +120,10 @@ The same thing happened with long documents: three setups first scored 0 of 5, b
 
 - This is **one PC**. Yours will give different numbers.
 - The tests are small and home-made. They are not an IQ test or an official ranking.
-- We tested documents up to about 118,000 tokens. We make no claim beyond that.
-- Two chats at once worked, but each one ran slower.
-- One experimental setting (batched MTP with a 128K window) crashed at its first start. We do not recommend it.
+- The long-document test checks if the AI can **find** three codes in simple filler text. It does not prove that it understands a real book.
+- One long test gave a wrong answer: Nu0p, with two 65,000-token documents at the same time, got one of the two wrong.
+- More chats at once means each one runs slower.
+- We tested three chats with documents of 43,000 tokens each at 128K. We did not test three full 128K documents together.
 
 ## 🧩 Problems we hit, and what we solved
 
@@ -100,10 +135,13 @@ The same thing happened with long documents: three setups first scored 0 of 5, b
 | The older engine kept restarting while busy | ✅ Solved | Our 3-second health check was too short. It now waits 15 seconds |
 | A second chat was very slow | 🟡 Better | The same two-chat test went from 319 to 72 seconds, one chat at a time |
 | Long wait on a big document | 🟡 Better | The first read of 118K tokens still takes 2 min 37 s. Follow-ups are quick |
-| Many "thinking" replies were cut off | ❌ Open | The test needs a higher limit than 2,048 tokens |
-| Batched MTP crashed at 128K | ❌ Open | Cause unknown. We leave it off |
+| The front door let only one chat in | ✅ Solved | It stayed locked for the whole answer. Now it locks only while picking a model, so 3 chats can run |
+| 160K did not start | ✅ Explained | Three chats left too little room for the model. Use 128K, or 256K with one chat |
+| 192K started, but every request failed | ✅ Explained | The same cause: no room left to read the text |
+| Many "thinking" replies were cut off | 🟡 Better | We retried 28 of them with a 4,096 limit. Only 3 were still cut off |
+| Three chats with MTP crashed at 128K in our first try | 🟡 Works now | A later setup passed all its short-chat tests. We never found the cause of the first crash |
+| One wrong answer with two long documents (Nu0p) | ❌ Open | It happened once. We have not repeated the test |
 | Orca Flash could not be tested | ❌ Open | Its download failed our file check |
-| 192K and 256K documents | ❌ Not tested | No claim yet |
 
 **Did it work overall?** Yes. The same PC is about 2.5x faster than before. The main trade-off is still open: the fastest model is not the most correct one, and the most correct one needs much more memory.
 
@@ -129,12 +167,14 @@ Thank you to the people who made these. If they help you, give their projects a 
 |---|---|
 | [Strata](https://github.com/Niko1221/Strata/tree/v0.2.29) v0.2.29 (MIT) | The fast engine in most of these tests |
 | [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) (MIT) | The old engine we compared with |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) (MIT) | The small-model and quick speed tests |
 | [CUDA 12.9 container](https://hub.docker.com/r/nvidia/cuda) | Building Strata for the GTX 1080 Ti |
 | [Unraid](https://unraid.net) and [Docker](https://www.docker.com) | Running the server and the tests |
 
 | Model in our tests | Download page |
 |---|---|
 | Original Qwen4 (UD-IQ4_NL) | [unsloth/Qwen4-35B-A3B-GGUF](https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF), made from [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) |
+| Unsloth XS (UD-IQ4_XS) | The same Unsloth page, a slightly different file size |
 | Nu0p | [Nu0p/Qwen4-35B-A3B-abliterated-GGUF](https://huggingface.co/Nu0p/Qwen4-35B-A3B-abliterated-GGUF) |
 | Satellitedown | [satellitedown/Qwen4-35B-A3B-Abliterated-GGUF](https://huggingface.co/satellitedown/Qwen4-35B-A3B-Abliterated-GGUF) |
 | OBLITERATED | [dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF](https://huggingface.co/dmognie/Qwen4-35B-A3B-OBLITERATED-GGUF) |
@@ -150,6 +190,8 @@ Thank you to the people who made these. If they help you, give their projects a 
 
 - **Have another GPU?** [Post your result](https://github.com/kreddad/strata-unraid-benchmark/issues/new?template=gpu-result.yml), so people can compare cards.
 - **Found a mistake, or know a fix for an open problem?** [Tell us](https://github.com/kreddad/strata-unraid-benchmark/issues/new).
-- **What should we test next?** Longer documents, longer thinking, or another model?
+- **Want to help?** Read [how to contribute](CONTRIBUTING.md).
 
-**More:** [Try it yourself](docs/TRY-IT.md) · [All the numbers](docs/RESULTS.md) · [Results file for Excel](data/results.csv)
+**What we want to test next:** the old and new engine with the same model file, three full-size documents together, 256K with real books, and a longer thinking limit for every model.
+
+**More:** [Try it yourself](docs/TRY-IT.md) · [All the numbers](docs/RESULTS.md) · [More models](docs/MORE-MODELS.md) · [Data files](data) · [What changed](CHANGELOG.md)

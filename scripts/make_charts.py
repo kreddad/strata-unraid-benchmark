@@ -13,7 +13,14 @@ BLUE, PALE, ORANGE, GREY = '#338ced', '#9dc8f7', '#e76624', '#55658a'
 MUTED, TEAL, DARK = '#4a6496', '#2fd6b0', '#0d1526'
 W = 960
 
-ROWS = {r['model']: r for r in csv.DictReader((ROOT / 'data/results.csv').open(encoding='utf-8'))}
+
+
+def table(name):
+    with (ROOT / 'data' / f'{name}.csv').open(encoding='utf-8') as f:
+        return list(csv.DictReader(f))
+
+
+ROWS = {r['model']: r for r in table('results')}
 # Everyday names for the four models in the main guide.
 MAIN = [('Nu0p', 'Nu0p mtp'), ('Original Qwen4', 'UD-IQ4_NL MTP'),
         ('Qwen3.6', 'Qwen3.6'), ('ISTA Flash', 'ISTA Flash')]
@@ -73,7 +80,8 @@ def legend(items, y=112, x=32):
 def engine():
     bars('engine-speed', 'A new engine made the same PC about 2.5x faster',
          'Average writing speed in tokens per second. A token is about 3/4 of a word.',
-         [('Old engine', 27.07, '27'), ('Strata', 57.67, '58'), ('Strata + MTP', 68.60, '69')], 'tokens/s', 80, 2,
+         [(name, float(r['average_tps']), f"{float(r['average_tps']):.0f}")
+          for name, r in zip(('Old engine', 'Strata', 'Strata + MTP'), table('engine'))], 'tokens/s', 80, 2,
          'The old engine used a slightly different model file, so this compares two setups, not only two engines.')
 
 
@@ -98,12 +106,14 @@ def hero():
             text(48, 66, 'LOCAL AI BENCHMARK  •  11 GB  •  PASCAL  •  2017', 16, TEAL, 700),
             text(48, 122, 'GTX 1080 Ti: 72 tokens/s', 48, weight=700),
             text(48, 160, 'Running 35B AI models at home with Strata: speed, correct code and long documents.', 20, SOFT)]
-    for i, (big, small, line) in enumerate((('2.5x', 'faster', 'after changing the AI engine'), ('15/15', 'coding tasks', 'solved by the best model'),
-                                             ('~175', 'book pages', 'read in one go'))):
-        x = 48 + i * 294
-        body += [f'<rect x="{x}" y="194" width="276" height="122" rx="16" fill="#fff" fill-opacity=".07"/>',
-                 text(x + 22, 250, big, 44, TEAL, 700), text(x + 34 + len(big) * 26 - 12 * big.count('.') - 12 * big.count('/'), 250, small, 18, weight=700), text(x + 22, 288, line, 17, SOFT)]
-    save('banner', 350, 'GTX 1080 Ti: 72 tokens/s', '2.5x faster after changing the engine, 15 of 15 coding tasks solved by the best model, about 175 book pages read in one go', body, heading=False)
+    for i, (big, small, line) in enumerate((('2.5x', 'faster', 'than our old AI engine'), ('15/15', 'tasks', 'coded by the best model'),
+                                             ('256K', 'tokens', 'read in one go'), ('3', 'chats', 'answered together'))):
+        x = 48 + i * 220
+        body += [f'<rect x="{x}" y="194" width="206" height="122" rx="16" fill="#fff" fill-opacity=".07"/>',
+                 text(x + 18, 246, big, 40, TEAL, 700),
+                 text(x + 30 + len(big) * 24 - 11 * big.count('.') - 11 * big.count('/'), 246, small, 16, weight=700), text(x + 18, 286, line, 16, SOFT)]
+    save('banner', 350, 'GTX 1080 Ti: 72 tokens/s', '2.5x faster than our old engine, 15 of 15 coding tasks solved by the best model, 256K tokens read in one go, 3 chats answered together', body, heading=False)
+
 
 
 def cards():
@@ -132,7 +142,7 @@ def memory():
 
 def reasoning():
     # (exact, wordy, cut off, wrong) out of 60 answers, from the second look at saved replies.
-    data = [('Nu0p', 6, 37, 0, 17), ('Original Qwen4', 12, 18, 18, 12), ('Qwen3.6', 43, 0, 0, 17), ('ISTA Flash', 47, 0, 0, 13)]
+    data = [(r['model'], *(int(r[k]) for k in ('exact', 'extra_words', 'cut_off', 'wrong'))) for r in table('puzzle_review')]
     colors = [BLUE, PALE, GREY, ORANGE]
     body = legend(list(zip(colors, ['Right, exact format', 'Right, extra words', 'Saved reply cut off', 'Wrong'])))
     x0, scale = 240, 660 / 60
@@ -149,21 +159,28 @@ def reasoning():
 
 
 def thinking():
-    data = [('Nu0p', 11, 14), ('Original Qwen4', 11, 12), ('Qwen3.6', 3, 1), ('ISTA Flash', 3, 17)]
-    body = legend([(MUTED, 'Thinking off'), (TEAL, 'Thinking on')])
+    rows = {(r['model'], r['thinking']): r for r in table('thinking')}
+    names = ['ISTA Flash', 'Unsloth XS', 'Nu0p', 'Original Qwen4', 'Qwen3.6']
+    body = legend([(MUTED, 'Thinking off'), (BLUE, 'Thinking on'), (TEAL, 'Extra right answers after a longer limit')])
     x0, scale = 240, 560 / 24
-    body.append(f'<line x1="{x0}" y1="130" x2="{x0}" y2="{136 + 4 * 72 - 12}" stroke="{AXIS}"/>')
-    for i, (label, off, on) in enumerate(data):
+    body.append(f'<line x1="{x0}" y1="130" x2="{x0}" y2="{136 + len(names) * 72 - 12}" stroke="{AXIS}"/>')
+    for i, label in enumerate(names):
         y = 136 + i * 72
         body.append(text(x0 - 14, y + 32, label, anchor='end'))
-        for j, (value, color) in enumerate(((off, MUTED), (on, TEAL))):
-            body += [bar(x0, y + j * 26, value * scale, 24, color), text(x0 + value * scale + 10, y + j * 26 + 18, f'{value} of 24', 16, weight=600)]
-    save('thinking', 470, 'Does "thinking" first help?', '24 harder puzzles, one try each. Longer bar = more right answers.', body,
-         'Replies were limited to 2,048 tokens. Many ran out of room, so treat this as a first look.')
+        for j, (mode, color) in enumerate((('off', MUTED), ('on', BLUE))):
+            r = rows[label, mode]
+            first, extra = int(r['right_24']), int(r['right_on_retry'] or 0)
+            end = x0 + (first + extra) * scale
+            if extra:
+                body.append(bar(x0 + first * scale + 2, y + j * 26, extra * scale - 2, 24, TEAL))
+            body += [bar(x0, y + j * 26, first * scale, 24, color),
+                     text(end + 10, y + j * 26 + 18, f'{first} + {extra} = {first + extra} of 24' if extra else f'{first} of 24', 16, weight=600)]
+    save('thinking', 542, 'Does "thinking" first help?', '24 harder puzzles. Longer bar = more right answers.', body,
+         'First try: 2,048 tokens per reply. Cut-off replies of Nu0p and Unsloth XS got a second try with 4,096.')
 
 
 def waiting():
-    points = [(29527, 33.48), (44267, 50.98), (59017, 69.04), (73757, 89.12), (88507, 110.60), (103247, 132.32), (117997, 156.69)]
+    points = [(int(r['document_tokens']), float(r['first_word_s'])) for r in table('waiting')]
     x0, y0, w, h = 90, 400, 800, 260
     px = lambda t: x0 + w * t / 125000
     py = lambda s: y0 - h * s / 180
@@ -206,7 +223,200 @@ def how():
          'These models are made of many small "experts". Only a few are needed for each word.')
 
 
+def clock(seconds):
+    return f'{seconds:.0f} s' if seconds < 60 else f'{int(round(seconds)) // 60} min {int(round(seconds)) % 60:02d} s'
+
+
+def chat_rows(where, model, context, kind, chats):
+    """The first matching run, in the order the answers started."""
+    rows = [r for r in table('chats') if (r['where'], r['model'], r['context_k'], r['kind'], r['chats']) == (where, model, str(context), kind, str(chats))]
+    return [r for r in rows if r['run'] == rows[0]['run']]
+
+
+def span(x0, scale, y, start, end, h, fill):
+    return f'<rect x="{x0 + start * scale:.1f}" y="{y}" width="{max((end - start) * scale - 1, 2):.1f}" height="{h}" rx="3" fill="{fill}"/>'
+
+
+def chats():
+    body = legend([(MUTED, 'Waiting for the first word'), (TEAL, 'Answer appearing')])
+    x0, scale, y = 240, 640 / 15, 146
+    bottom = y + 3 * 34 + 3 * 34 + 2 * 16
+    for t in (0, 5, 10, 15):
+        body += [f'<line x1="{x0 + t * scale:.1f}" y1="134" x2="{x0 + t * scale:.1f}" y2="{bottom}" stroke="{AXIS if t == 0 else GRID}"/>',
+                 text(x0 + t * scale, bottom + 24, f'{t} s', 16, SOFT, anchor='middle')]
+    for n in (1, 2, 3):
+        rows = chat_rows('live server', 'Nu0p Q4_K_M', 128, 'short', n)
+        body.append(text(x0 - 14, y + 17 * n + 3, f'{n} chat{"s" if n > 1 else ""} at once', anchor='end', weight=600))
+        for r in rows:
+            first, end = float(r['first_word_s']), float(r['finished_s'])
+            body += [span(x0, scale, y, 0, first, 24, MUTED), span(x0, scale, y, first, end, 24, TEAL),
+                     text(x0 + end * scale + 8, y + 18, f'{end:.1f} s', 16, weight=600)]
+            y += 34
+        y += 16
+    save('three-chats', bottom + 72, 'Three chats at once: nobody waits long to start', 'Three people press Enter together. Short questions, Nu0p model.', body,
+         'Every answer was right. Sharing does not make the card faster: three chats together take two to three times as long as one.')
+
+
+def queue():
+    body = legend([(MUTED, 'Waiting in line'), (BLUE, 'Reading the document'), (TEAL, 'Writing the answer')])
+    x0, scale, y = 240, 610 / 360, 170
+    bottom = 170 + 2 * 3 * 34 + 44
+    for t in range(0, 361, 60):
+        body += [*(f'<line x1="{x0 + t * scale:.1f}" y1="{top}" x2="{x0 + t * scale:.1f}" y2="{top + 102}" stroke="{AXIS if t == 0 else GRID}"/>' for top in (166, 312)),
+                 text(x0 + t * scale, bottom + 24, f'{t // 60} min', 16, SOFT, anchor='middle')]
+    for context, size in ((128, '43,000'), (256, '87,000')):
+        body.append(text(32, y - 10, f'{context}K setup: three documents of about {size} tokens', 17, SOFT, 600))
+        ready = 0
+        for i, r in enumerate(chat_rows('test copy', 'Nu0p Q4_K_M', context, 'long', 3)):
+            first, end = float(r['first_word_s']), float(r['finished_s'])
+            body += [text(x0 - 14, y + 18, f'Document {i + 1}', anchor='end')]
+            if ready:
+                body.append(span(x0, scale, y, 0, ready, 24, MUTED))
+            body += [span(x0, scale, y, ready, first, 24, BLUE), span(x0, scale, y, first, end, 24, TEAL),
+                     text(x0 + end * scale + 8, y + 18, clock(first), 16, weight=600)]
+            ready = first
+            y += 34
+        y += 44
+    save('long-queue', bottom + 72, 'Three long documents: they wait in line', 'The time beside each bar is when its first word appeared. Nu0p model.', body,
+         'We measured the first word and the end. The split between waiting and reading is worked out from those times.')
+
+
+def longest():
+    data = []
+    for name, model in (('Nu0p', 'Nu0p Q4_K_M'), ('Unsloth XS', 'Unsloth UD-IQ4_XS')):
+        for context in (128, 256):
+            r, = chat_rows('test copy', model, context, 'long', 1)
+            data.append((f'{name}, {context}K', float(r['first_word_s']), clock(float(r['first_word_s']))))
+    data.sort(key=lambda d: d[1])
+    bars('longest-read', 'The biggest documents we could load', 'Wait for the first word when the memory is almost full. Shorter bar = better.', data, '', 560, 0,
+         'About 130,600 tokens for 128K and 261,700 for 256K. All four found the three hidden codes.')
+
+
+def context_memory():
+    rows = [r for r in table('context_memory') if r['model'] == 'Nu0p Q4_K_M']
+    body = legend([(BLUE, 'Memory for one chat'), (TEAL, 'Free for the AI model'), (ORANGE, 'Free, but not enough')])
+    x0, scale = 170, 480 / 7
+    for i, r in enumerate(rows):
+        y, x, ok = 140 + i * 66, x0, r['result'].startswith('passed')
+        size, free = float(r['gib_per_slot']) * scale, float(r['free_after_slots_gib']) * scale
+        body.append(text(x0 - 16, y + 28, f"{r['context_k']}K", 21, weight=700, anchor='end'))
+        for n in range(int(r['slots_that_fit'])):
+            body += [f'<rect x="{x:.1f}" y="{y}" width="{size - 3:.1f}" height="42" rx="6" fill="{BLUE}"/>', text(x + size / 2 - 1, y + 27, f'chat {n + 1}', 16, weight=600, anchor='middle')]
+            x += size
+        body += [f'<rect x="{x:.1f}" y="{y}" width="{free - 3:.1f}" height="42" rx="6" fill="{TEAL if ok else ORANGE}"/>',
+                 text(x + free / 2 - 1, y + 27, f"{float(r['free_after_slots_gib']):.1f}", 16, DARK, 700, 'middle'),
+                 text(674, y + 27, {'passed': '✓ Works, 3 chats together', 'did not start': '✕ Did not start', 'started but requests failed': '✕ Started, then failed',
+                                    'passed one at a time': '✓ Works, 1 chat at a time'}[r['result']], 17, TEAL if ok else '#ffab7a', 700)]
+    save('context-memory', 460, 'Why 256K works, but 160K does not', 'Graphics card memory in GB (GiB), after the fixed parts of the model are loaded. Nu0p model.', body,
+         'At 256K only one chat fits, so the engine turns sharing off. That leaves more room for the model itself.')
+
+
+def shade(share):
+    low, high = (28, 44, 78), (38, 116, 206)
+    return '#' + ''.join(f'{round(a + (b - a) * max(0, min(1, share))):02x}' for a, b in zip(low, high))
+
+
+SETUPS = [('Nu0p mtp', 'Nu0p + MTP'), ('OBLITERATED mtp', 'OBLITERATED + MTP'), ('Masterissix mtp', 'Masterissix + MTP'), ('Satellitedown mtp', 'Satellitedown + MTP'),
+          ('UD-IQ4_NL MTP', 'Original Qwen4 + MTP'), ('OBLITERATED plain', 'OBLITERATED'), ('Satellitedown plain', 'Satellitedown'), ('Masterissix plain', 'Masterissix'),
+          ('Nu0p plain', 'Nu0p'), ('Qwen3.6', 'Qwen3.6 + MTP'), ('ISTA Flash', 'ISTA Flash + MTP')]
+
+
+def grid(name, title, subtitle, columns, note):
+    """A table where a brighter cell means a better result. Each column: heading, key, best possible, suffix."""
+    x0, cw, body = 250, 678 / len(columns), []
+    for j, (head, *_) in enumerate(columns):
+        body.append(text(x0 + cw * (j + .5), 122, head, 16, SOFT, 600, 'middle'))
+    for i, (key, label) in enumerate(SETUPS):
+        y = 134 + i * 40
+        body.append(text(x0 - 14, y + 24, label, 17, anchor='end'))
+        for j, (_, field, top, suffix) in enumerate(columns):
+            value = ROWS[key][field]
+            best = float(value) == max(float(r[field]) for r in ROWS.values())
+            body += [f'<rect x="{x0 + cw * j + 1:.1f}" y="{y}" width="{cw - 2:.1f}" height="38" rx="5" fill="{shade(float(value) / top)}"{f" stroke={chr(34)}{TEAL}{chr(34)} stroke-width={chr(34)}2{chr(34)}" if best else ""}/>',
+                     text(x0 + cw * (j + .5), y + 25, value + suffix, 17, weight=700 if best else 500, anchor='middle')]
+    save(name, 134 + len(SETUPS) * 40 + 54, title, subtitle, body, note)
+
+
+def speeds():
+    grid('all-speeds', 'All 11 setups: speed in four kinds of work', 'Tokens per second. Brighter = faster. Green outline = best in that column.',
+         [('Coding', 'coding_tps', 75, ''), ('Writing', 'writing_tps', 75, ''), ('16K document', 'doc16k_tps', 75, ''), ('60K document', 'doc60k_tps', 75, '')],
+         'Most setups stay close to full speed with a long document. Qwen3.6 drops from 39 to 4.')
+
+
+def scores():
+    grid('all-scores', 'All 11 setups: how many answers were right', 'Brighter = more right. Green outline = best in that column (ties included).',
+         [('Tools', 'tools_20', 20, '/20'), ('Code', 'code_15', 15, '/15'), ('Arabic', 'arabic_10', 10, '/10'), ('English', 'english_10', 10, '/10')],
+         'Small tests: a gap of one or two answers may be luck. Arabic and English were scored strictly.')
+
+
+def mtp():
+    body = legend([(MUTED, 'Without MTP'), (TEAL, 'With MTP')])
+    x0, scale = 240, 560 / 80
+    body.append(f'<line x1="{x0}" y1="130" x2="{x0}" y2="{136 + 4 * 72 - 12}" stroke="{AXIS}"/>')
+    pairs = [(n, *(float(ROWS[f'{n} {m}']['coding_tps']) for m in ('plain', 'mtp'))) for n in ('Nu0p', 'Masterissix', 'Satellitedown', 'OBLITERATED')]
+    for i, (label, plain, fast) in enumerate(sorted(pairs, key=lambda p: -p[2] / p[1])):
+        y = 136 + i * 72
+        body += [text(x0 - 14, y + 32, label, anchor='end'), bar(x0, y, plain * scale, 24, MUTED), bar(x0, y + 26, fast * scale, 24, TEAL),
+                 text(x0 + plain * scale + 10, y + 18, f'{plain}', 16, weight=600), text(x0 + fast * scale + 10, y + 44, f'{fast}  (+{100 * (fast / plain - 1):.0f}%)', 16, weight=700)]
+    save('mtp', 470, 'Guessing ahead (MTP) made every model faster', 'Coding speed in tokens per second, same model with and without MTP.', body,
+         'About 3 of every 4 guesses were kept. It did not clearly change how many answers were right.')
+
+
+def cpu():
+    rows = [r for r in table('cpu_models') if r['round'] == '2' and r['threads'] == '8']
+    rows.sort(key=lambda r: -int(r['first_word_label_16']))
+    colors = [TEAL, ORANGE, '#e7a83a', GREY]
+    body = legend(list(zip(colors, ['Right', 'Missed a real problem', 'False alarm', 'Other mistake'])))
+    x0, scale = 170, 520 / 16
+    body.append(text(828, 113, 'Speed', 16, SOFT, 600, 'middle'))
+    for i, r in enumerate(rows):
+        y, x = 138 + i * 54, x0
+        right, missed, false = (int(r[k]) for k in ('first_word_label_16', 'missed_serious', 'false_alarms'))
+        body.append(text(x0 - 14, y + 22, r['model'], anchor='end'))
+        for color, n in zip(colors, (right, missed, false, 16 - right - missed - false)):
+            if n:
+                body += [f'<rect x="{x:.1f}" y="{y}" width="{n * scale - 2:.1f}" height="32" rx="3" fill="{color}"/>',
+                         text(x + n * scale / 2 - 1, y + 22, n, 16, INK if color == GREY else DARK, 700, 'middle')]
+                x += n * scale
+        body.append(text(828, y + 22, f"{float(r['tps']):.0f} tokens/s", 17, weight=600, anchor='middle'))
+    save('cpu-helper', 392, 'Can a tiny AI on the processor watch the server?', '16 server messages to label. No graphics card used, 8 processor threads.', body,
+         'Only Qwen3 4B missed no real problem, but it raised 4 false alarms. Simple rules still do the real watching.')
+
+
+def screening():
+    rows = table('screening')
+    x0, scale, step = 270, 560 / 90, 42
+    end = 126 + step * len(rows)
+    body = [f'<line x1="{x0}" y1="116" x2="{x0}" y2="{end - 4}" stroke="{AXIS}"/>', f'<line x1="{x0 + 10 * scale}" y1="116" x2="{x0 + 10 * scale}" y2="{end - 4}" stroke="{INK}" stroke-dasharray="5 4"/>',
+            text(x0 + 10 * scale, 110, 'our limit: 10', 15, INK, 600, 'middle')]
+    for i, r in enumerate(rows):
+        y, v = 126 + i * step, float(r['tps'])
+        ok, w = v >= 10, max(v * scale, 2)
+        status = f"  ✓ {r['checks_3']} of 3 checks" if ok else ('  timed out' if r['result'] == 'timed out' else '')
+        lx = x0 + w + 10 if ok else x0 + 10 * scale + 10
+        body += [text(x0 - 14, y + 20, r['model'], 17, anchor='end'), bar(x0, y, w, 28, TEAL if ok else MUTED), text(lx, y + 20, f"{r['tps']}{status}", 17, weight=600)]
+    save('screening', end + 70, 'Ten more models: a quick speed check', 'Writing speed in tokens per second, using the llama.cpp engine.', body + [
+        text(32, end + 24, 'The slow ones ran with only 2 or 3 layers on the graphics card. Better settings could make them faster.', 15, SOFT)],
+         'So this shows what was easy to run here. It does not rank the models.')
+
+
+def server():
+    body = ['<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">'
+            f'<path d="M0 0L10 5L0 10z" fill="{INK}"/></marker></defs>']
+    body += box(32, 178, 200, 132, 'Your apps', ['chat page', 'coding helper', 'other programs'], '#22304f', AXIS)
+    body += box(300, 178, 220, 132, 'Front door', ['one address for all', 'up to 3 chats at once', 'the rest wait in line'], '#123f3a', TEAL)
+    body += box(620, 112, 308, 112, 'Local N0', ['Nu0p model: the fastest', '128K, reads pictures'])
+    body += box(620, 264, 308, 112, 'Local XS', ['Unsloth model: close to the original', '128K, reads pictures'])
+    body += box(300, 400, 220, 104, 'CPU helper', ['Qwen3 4B, small jobs', 'no graphics card'], '#472a1f', ORANGE)
+    body += [arrow(234, 244, 296, 244), arrow(522, 226, 616, 170), arrow(522, 262, 616, 318),
+             f'<path d="M132 312V452H296" fill="none" stroke="{INK}" stroke-width="2.5" marker-end="url(#a)"/>',
+             text(774, 249, 'one of the two is loaded at a time', 16, SOFT, anchor='middle')]
+    save('our-server', 560, 'How our home AI server is put together', 'Your apps talk to one address. It picks the model and keeps order.', body,
+         'The graphics card holds one big model at a time. The small helper runs beside it on the processor.')
+
+
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
-    for draw in (hero, cards, engine, duel, memory, reasoning, thinking, waiting, how):
+    for draw in (hero, cards, engine, duel, memory, reasoning, thinking, waiting, how, chats, queue, longest,
+                 context_memory, speeds, scores, mtp, cpu, screening, server):
         draw()

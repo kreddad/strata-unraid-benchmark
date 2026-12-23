@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="616" viewBox="0 0 960 616" role="img">
+<title>Ten more models: a quick speed check</title><desc>Writing speed in tokens per second, using the llama.cpp engine.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1526"/><stop offset="1" stop-color="#1a2747"/></linearGradient><linearGradient id="win"><stop stop-color="#338ced"/><stop offset="1" stop-color="#2fd6b0"/></linearGradient><radialGradient id="glow"><stop stop-color="#2fd6b0" stop-opacity=".28"/><stop offset="1" stop-color="#2fd6b0" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="616" rx="22" fill="url(#bg)"/>
+<g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<text x="32.0" y="52.0" font-size="29" fill="#f3f6fc" font-weight="700" text-anchor="start">Ten more models: a quick speed check</text>
+<text x="32.0" y="83.0" font-size="17" fill="#a9b7d0" font-weight="400" text-anchor="start">Writing speed in tokens per second, using the llama.cpp engine.</text>
+<line x1="270" y1="116" x2="270" y2="542" stroke="#3d4f73"/>
+<line x1="332.22222222222223" y1="116" x2="332.22222222222223" y2="542" stroke="#f3f6fc" stroke-dasharray="5 4"/>
+<text x="332.2" y="110.0" font-size="15" fill="#f3f6fc" font-weight="600" text-anchor="middle">our limit: 10</text>
+<text x="256.0" y="146.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3 4B Instruct</text>
+<path d="M270.0 126h488.3q4 0 4 4v20q0 4 -4 4h-488.3z" fill="#2fd6b0"/>
+<text x="772.3" y="146.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">79.12  ✓ 3 of 3 checks</text>
+<text x="256.0" y="188.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Gemma 4 12B</text>
+<path d="M270.0 168h182.7q4 0 4 4v20q0 4 -4 4h-182.7z" fill="#2fd6b0"/>
+<text x="466.7" y="188.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">30.01  ✓ 3 of 3 checks</text>
+<text x="256.0" y="230.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Gemma 4 26B</text>
+<path d="M270.0 210h159.0q4 0 4 4v20q0 4 -4 4h-159.0z" fill="#2fd6b0"/>
+<text x="443.0" y="230.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">26.19  ✓ 3 of 3 checks</text>
+<text x="256.0" y="272.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Flint v1.1</text>
+<path d="M270.0 252h55.4q4 0 4 4v20q0 4 -4 4h-55.4z" fill="#4a6496"/>
+<text x="342.2" y="272.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">9.55</text>
+<text x="256.0" y="314.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Nemotron 3.5 Lightning 30B</text>
+<path d="M270.0 294h43.7q4 0 4 4v20q0 4 -4 4h-43.7z" fill="#4a6496"/>
+<text x="342.2" y="314.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">7.67</text>
+<text x="256.0" y="356.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">K2 Horizon MoVA 36B</text>
+<path d="M270.0 336h31.0q4 0 4 4v20q0 4 -4 4h-31.0z" fill="#4a6496"/>
+<text x="342.2" y="356.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">5.63</text>
+<text x="256.0" y="398.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">MiMo V2.6 Flash</text>
+<path d="M270.0 378h17.6q4 0 4 4v20q0 4 -4 4h-17.6z" fill="#4a6496"/>
+<text x="342.2" y="398.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">3.47</text>
+<text x="256.0" y="440.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Qwen3 Coder Next</text>
+<path d="M270.0 420h10.7q4 0 4 4v20q0 4 -4 4h-10.7z" fill="#4a6496"/>
+<text x="342.2" y="440.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">2.36</text>
+<text x="256.0" y="482.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">Inkling 2 Mini</text>
+<path d="M270.0 462h9.9q4 0 4 4v20q0 4 -4 4h-9.9z" fill="#4a6496"/>
+<text x="342.2" y="482.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">2.23</text>
+<text x="256.0" y="524.0" font-size="17" fill="#f3f6fc" font-weight="400" text-anchor="end">GLM 5.3 Flash</text>
+<path d="M270.0 504h1.0q1.0 0 1.0 1.0v26.0q0 1.0 -1.0 1.0h-1.0z" fill="#4a6496"/>
+<text x="342.2" y="524.0" font-size="17" fill="#f3f6fc" font-weight="600" text-anchor="start">0.07  timed out</text>
+<text x="32.0" y="570.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">The slow ones ran with only 2 or 3 layers on the graphics card. Better settings could make them faster.</text>
+<text x="32.0" y="594.0" font-size="15" fill="#a9b7d0" font-weight="400" text-anchor="start">So this shows what was easy to run here. It does not rank the models.</text>
+</g></svg>

@@ -1,0 +1,9 @@
+model,context_k,slots_asked,slots_that_fit,gib_per_slot,free_after_slots_gib,result
+Nu0p Q4_K_M,128,3,3,1.55,2.09,passed
+Nu0p Q4_K_M,160,3,3,1.92,0.6,did not start
+Nu0p Q4_K_M,192,3,2,2.29,1.41,started but requests failed
+Nu0p Q4_K_M,256,3,1,3.03,2.22,passed one at a time
+Unsloth UD-IQ4_XS,128,3,3,1.55,1.67,passed
+Unsloth UD-IQ4_XS,160,3,3,1.92,0.19,did not start
+Unsloth UD-IQ4_XS,192,3,2,2.29,1.0,started but requests failed
+Unsloth UD-IQ4_XS,256,3,1,3.03,1.81,passed one at a time

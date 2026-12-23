@@ -30,7 +30,7 @@ flowchart TD
 
 1. **Build Strata.** Follow its [installation guide](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/SOURCE_INSTALL.md) and its [older graphics card notes](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/OLDER_GPUS.md). We used version 0.2.29.
 2. **Prepare a model.** Follow the [Qwen4 guide](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/QWEN4_35B.md). Model files must be converted first.
-3. **Start small.** Use one chat and a 32K context. Raise it only after that works.
+3. **Start small.** Use one chat and a 32K context. Raise it only after that works. On an 11 GB card, 128K was our limit for three chats ([why](LONG-DOCUMENTS-AND-CHATS.md)).
 4. **Test your own tasks.** Your real work tells you more than our charts.
 
 <details>
@@ -66,6 +66,8 @@ Start options. Replace each `/models/...` path with your own prepared files:
 
 Other models need a different build geometry.
 
+Complete example files: [Local N0](../configs/local-n0.example.json), [Local XS](../configs/local-xs.example.json) and [Docker Compose](../configs/docker-compose.example.yml). They use 128K and three chats, so start with the smaller numbers above.
+
 </details>
 
 ## 3. Stay safe
@@ -86,7 +88,18 @@ Other models need a different build geometry.
 | It restarts while answering | Your health check may be too short. A busy engine took more than 3 seconds to reply on our PC, so we now wait 15 |
 | A test says 0, but the answer looks right | The scoring may be too strict. Read the saved answer |
 
-## 5. Optional: run a puzzle test
+## 5. Optional: test long documents and several chats
+
+[`context_probe.py`](../scripts/context_probe.py) hides three codes in filler text and asks for them back. It needs only Python 3 and works with any OpenAI-style server:
+
+```sh
+python scripts/context_probe.py --url http://127.0.0.1:18103 --model local-main --chats 3 --short
+python scripts/context_probe.py --url http://127.0.0.1:18103 --model local-main --context 32768 --chats 1
+```
+
+A 256K test kept our card busy for about 7 minutes, so start small.
+
+## 6. Optional: run a puzzle test
 
 [`reasoning_probe.py`](../scripts/reasoning_probe.py) asks 24 puzzles, with thinking off and then on. It is an earlier version of the script behind our thinking chart: the puzzles are the same, but the final scoring was stricter.
 

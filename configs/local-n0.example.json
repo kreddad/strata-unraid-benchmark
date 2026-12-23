@@ -1,0 +1,46 @@
+{
+  "exe": "/strata/build/strata",
+  "cwd": "/models",
+  "gpu": [
+    0
+  ],
+  "arch": "qwen4exp",
+  "model_name": "local-main",
+  "tokenizer": "/models/nu0p/pack/tokenizer",
+  "args": [
+    "--pack",
+    "/models/nu0p/pack",
+    "--native",
+    "/models/nu0p/trunk.gguf",
+    "--native-dense-gguf",
+    "/models/nu0p/trunk.gguf",
+    "--ple-gguf",
+    "/models/nu0p/model-shard-2.gguf",
+    "--expert-profile",
+    "/models/nu0p/profile.bin",
+    "--expert-cache",
+    "auto",
+    "--prefill",
+    "4096",
+    "--max-context",
+    "131072",
+    "--kv",
+    "int8",
+    "--spec",
+    "2",
+    "--vram-reserve-mib",
+    "512",
+    "--mtp",
+    "/models/nu0p/mtp/rt"
+  ],
+  "parallel": 3,
+  "log": "/logs/local-main.log",
+  "vision": {
+    "exe": "/strata/vision/bin/strata-vision",
+    "mmproj": "/models/nu0p/projector.gguf",
+    "model": "/models/nu0p/trunk.gguf",
+    "gpu": false,
+    "max_tokens": 300,
+    "threads": 12
+  }
+}
