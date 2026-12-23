@@ -149,7 +149,7 @@ We then retried the cut-off replies of two models with a limit of 4,096 tokens:
 
 ## How we tested
 
-- **PC:** GTX 1080 Ti 11 GB, two Xeon E5-2660 v4, 125 GiB usable memory, CUDA 12.9, Unraid.
+- **PC:** GTX 1080 Ti 11 GB, two older server processors, 125 GiB usable memory, CUDA 12.9, Unraid.
 - **Engine:** [Strata v0.2.29](https://github.com/Niko1221/Strata/tree/v0.2.29), built separately for each model type.
 - **Settings:** one setup at a time, the same questions, temperature 0, a 65,536-token window and thinking off, unless a section says otherwise.
 - **Code:** each program was run against test cases in an isolated space.

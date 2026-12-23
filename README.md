@@ -28,7 +28,7 @@ Can a GTX 1080 Ti still run a modern AI, at home, with no monthly fee? **Yes.** 
 | Longest text it read in one go | **261,703 tokens** (about 390 book pages), first word after 6 min 49 s |
 | Chats answered at the same time | **3**, with up to 128K tokens of context |
 | Card temperature at peak, speed tests | 69 °C |
-| Rest of the PC | 2 × Xeon E5-2660 v4, 125 GB usable memory |
+| Rest of the PC | Two older server processors, 125 GB usable memory |
 
 These models are split between the card and PC memory, so your processor and memory change the result too. More GPUs: [Strata community benchmarks](https://github.com/Niko1221/Strata/blob/v0.2.29/docs/COMMUNITY_BENCHMARKS.md).
 
@@ -63,7 +63,7 @@ These models are split between the card and PC memory, so your processor and mem
 
 The model is too big for the graphics card alone. A program called [Strata](https://github.com/Niko1221/Strata) keeps the busiest parts on the card and the rest in normal PC memory.
 
-**Our PC:** GTX 1080 Ti with 11 GB, two older Xeon processors, 125 GB of memory, running Unraid (a home server system).
+**Our PC:** GTX 1080 Ti with 11 GB, two older server processors, 125 GB of memory, running Unraid (a home server system).
 
 ## ⚡ The same PC got much faster
 
