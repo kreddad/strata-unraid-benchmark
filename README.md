@@ -34,6 +34,29 @@ These models are split between the card and PC memory, so your processor and mem
 
 > **New to this?** AI speed is counted in **tokens per second**. A token is a small piece of text, about ¾ of an English word.
 
+![Animated table of four models. Nu0p: 72.3 tokens per second, 9 of 15 code tasks, 43 of 60 puzzle tries, 55 GiB of PC memory. Original Qwen4: 65.9, 10, 30, 51. Qwen3.6: 38.9, 12, 43, 39. ISTA Flash: 35.0, 15, 47, 91](images/models-compared.gif)
+
+<details>
+<summary><b>🔬 Show the full details for these four models</b></summary>
+
+| | Nu0p | Original Qwen4 | Qwen3.6 | ISTA Flash |
+|---|---:|---:|---:|---:|
+| Coding, tokens/s | **72.3** | 65.9 | 38.9 | 35.0 |
+| Writing, tokens/s | **66.6** | 64.6 | 33.9 | 27.4 |
+| With a 16K-token document, tokens/s | **62.9** | 60.8 | 10.6 | 28.7 |
+| With a 60K-token document, tokens/s | **62.5** | 59.0 | 3.9 | 27.7 |
+| Code tasks solved, of 15 | 9 | 10 | 12 | **15** |
+| Tool calls right, of 20 | 20 | 20 | 20 | 20 |
+| Puzzle tries right, of 60 (extra words allowed) | 43 | 30 | 43 | **47** |
+| Good MTP guesses | 78% | 79% | 74% | 71% |
+| Card memory used, GiB | 10.5 | 10.5 | 10.3 | 10.5 |
+| PC memory used, GiB | 54.5 | 50.7 | **38.7** | 91.2 |
+| Hottest card temperature | 69 °C | 69 °C | 65 °C | 67 °C |
+
+**How we tested:** one model at a time, the same questions, temperature 0, a 65,536-token window, thinking off, Strata v0.2.29. Every program the AI wrote was run against test cases. All 11 setups are in [All the numbers](docs/RESULTS.md).
+
+</details>
+
 ## 🔧 How it works
 
 ![Diagram: a question goes to the graphics card, which works together with PC memory to produce the answer](images/how-it-works.svg)
@@ -44,9 +67,24 @@ The model is too big for the graphics card alone. A program called [Strata](http
 
 ## ⚡ The same PC got much faster
 
-![Bar chart: old engine 27, Strata 58, Strata with MTP 69 tokens per second](images/engine-speed.svg)
+![Animation of three engines writing a 500-token answer, drawn from their measured average speeds. The old engine needs 18.5 seconds, Strata 8.7 seconds and Strata with MTP 7.3 seconds](images/engine-race.gif)
 
 We bought no new parts. We changed the engine, then turned on **MTP**, a trick where the AI guesses several words ahead and keeps the good guesses.
+
+| Tokens per second | Coding | Writing | Document | Average | Compared with before |
+|---|---:|---:|---:|---:|---:|
+| Old engine (ik_llama.cpp, IQ4_XS file) | 28.8 | 28.9 | 23.8 | 27.1 | 1.0x |
+| Strata (UD-IQ4_NL file) | 58.1 | 58.1 | 56.8 | 57.7 | 2.1x |
+| **Strata + MTP** (UD-IQ4_NL file) | **72.0** | **67.6** | **66.4** | **68.6** | **2.5x** |
+
+The model files were slightly different, so part of the gain may come from the file. We want to test this again with one file.
+
+<details>
+<summary>Show it as a simple chart</summary>
+
+![Bar chart: old engine 27, Strata 58, Strata with MTP 69 tokens per second](images/engine-speed.svg)
+
+</details>
 
 ![Bar chart of coding speed without and with MTP: Nu0p 61.8 to 72.3, Masterissix 61.9 to 66.7, Satellitedown 62.1 to 66.6, OBLITERATED 63.9 to 67.1 tokens per second](images/mtp.svg)
 
@@ -86,9 +124,23 @@ We use **128K** every day. The 256K setup was a test, with one chat at a time an
 
 ## 👥 Three chats at once
 
-![Timeline of one, two and three chats at once. Three chats start answering after 1.3, 2.7 and 4.2 seconds and all finish after about 13.5 seconds](images/three-chats.svg)
+![Animated replay of three chats at once. First words arrive after 1.3, 2.7 and 4.2 seconds and all three finish after about 13.5 seconds. One chat alone finishes after 5.7 seconds](images/three-chats-live.gif)
 
 With three short questions, everyone saw the first words within about 4 seconds. Long documents are different: the card reads them one after another, so the third person waited over 4 minutes.
+
+| Test (Nu0p, 128K context) | First word | Last answer done |
+|---|---:|---:|
+| 1 short question | 1.2 s | 5.7 s |
+| 2 short questions together | 1.3 to 2.8 s | 10.3 s |
+| 3 short questions together | 1.3 to 4.2 s | 13.5 s |
+| 3 long documents together (about 43,000 tokens each, on a test copy) | 1 min 19 s to 4 min 10 s | 4 min 14 s |
+
+<details>
+<summary>Show the one, two and three chat timeline</summary>
+
+![Timeline of one, two and three chats at once. Three chats start answering after 1.3, 2.7 and 4.2 seconds and all finish after about 13.5 seconds](images/three-chats.svg)
+
+</details>
 
 ## 💭 Does "thinking" help?
 
@@ -185,6 +237,19 @@ Thank you to the people who made these. If they help you, give their projects a 
 **Also useful:** [another Strata test with two GTX 1080 Ti cards](https://github.com/Niko1221/Strata/issues/8938).
 
 **Our other GTX 1080 Ti post:** [48 local models, plus image, video and 3D](https://github.com/kreddad/home-ai-server-benchmarks), measured before we moved to Strata.
+
+## 🚀 What is next
+
+<img align="right" width="260" src="images/robot-idea.gif" alt="Animation of a small robot waving, with the words: my next idea, an AI robot. Only an idea for now">
+
+This is a spare-time project, and there is more to discover.
+
+- 🏠 **Goal:** make the Home Assistant AI at home 100% local and independent.
+- 🤖 **Next idea:** build a small robot with local AI, as an experiment. It is only an idea for now.
+
+What should the robot do first? [Tell us](https://github.com/kreddad/strata-unraid-benchmark/issues/new).
+
+<br clear="right">
 
 ## 💬 We want your feedback
 

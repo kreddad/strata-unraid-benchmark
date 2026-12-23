@@ -6,6 +6,7 @@
 - Found out why 160K and 192K fail on 11 GB while 256K works.
 - Added second tries for the thinking test, and results for Unsloth XS.
 - Added new charts, data files, example settings and `context_probe.py`.
+- Added animated comparisons, detailed tables for four models, engines and chats, and what is next.
 - Corrected the page: 192K and 256K are now tested, and three chats with MTP now work at 128K.
 
 ## 21 December 2026, evening
